@@ -1,0 +1,67 @@
+# Dependencies
+node_modules/
+
+# Expo / React Native generated state
+.expo/
+.expo-shared/
+.expo-scaffold/
+android/
+ios/
+.gradle/
+.cxx/
+
+# Build, export, test, and QA output
+dist/
+dist-*/
+dist-web*/
+web-build/
+artifacts/
+coverage/
+tmp/
+*.apk
+*.aab
+*.ipa
+*.hbc
+*.map
+*.tsbuildinfo
+
+# Local environment and secrets
+.env
+.env.*
+!.env.example
+*.jks
+*.keystore
+*.p12
+*.pem
+*.key
+*.mobileprovision
+google-services.json
+GoogleService-Info.plist
+
+# Logs and package-manager diagnostics
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# IDE, OS, and local agent state
+.DS_Store
+Thumbs.db
+Desktop.ini
+.idea/
+.vscode/
+*.iml
+.agents/
+.codex/
+
+# Authoring references are identity/layout guides, not runtime assets.
+# Keep assets/generated/** tracked because the application requires them.
+assets/t pose models/
+assets/rancangan ui wajib beda hanya referensi/
+
+# Loose local scratch files
+New Text Document.txt
+*.tmp
+*.bak
+*.swp

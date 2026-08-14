@@ -1,0 +1,202 @@
+{
+  "judul": "Chapter 1 - Day 1 Murid SMA",
+  "karakter": {
+    "wahyu": "Wahyu (protagonis / Kamu)",
+    "rehan": "Rehan",
+    "vera": "Vera",
+    "febri": "Febri",
+    "lala": "Lala",
+    "sera": "Sera"
+  },
+  "rulesAgent": "Agent ai boleh mengembangkan narasi maupun asal tidak jauh dari konteks cerita rancangan disini, dan tidak boleh mengubah karakter yang sudah ditetapkan hanya narasi maupun dialog saja yang boleh dikembangkan agar lebih nyambung, jika atribut background dan scene di json kosong berarti masih sama dengan sebelumnya, untuk pilihan jawaban yang dipilih user selalu tampilkan/ucapkan pada dialog mc karakter setelah dipilih oleh user, dan jika jawaban user salah jangan langsung lempar ke game over tetapi tetap diucapkan dalam dialog mc karakter dan lawan bicara juga menanggapi entah kecewa sedih ataupun apapun sesuai dengan konteks dalam atribut alasan agent boleh mengembangkannya apa yang diucap oleh lawan bicara/narasi/adegan yang berhubungan tersebut",
+  "adegan": [
+    {
+      "id": 1,
+      "narasi": "Kamu adalah seorang siswa SMA yang baru saja kembali ke sekolah setelah hampir 2 tahun menjalani pembelajaran dari rumah karena pandemi COVID-19. Hari ini menjadi hari pertamamu kembali merasakan suasana sekolah secara langsung. Saat memasuki kelas baru, kamu merasa sedikit gugup karena belum mengenal siapa pun. Kamu kemudian memilih duduk di bangku nomor 2 dari belakang, di barisan tengah sebelah kanan kelas. Beberapa saat kemudian, seorang anak laki-laki datang menghampiri bangkumu.",
+      "dialog": "Rehan: 'Eh, bangku di sebelahmu kosong nih, boleh duduk sini?'",
+      "penjelasan": "",
+      "backgroundAndScene": "Background di ruang kelas memperlihatkan bangku dari sudut pandang bangku nomor 2 dari belakang, baris tengah sebelah kanan ruang kelas. Untuk animasi awal sebelum narasi pertama muncul, kamera menampilkan bagian meja guru dan suasana kelas terlebih dahulu, kemudian perlahan bergeser menuju point of view tempat Wahyu duduk. Setelah itu narasi pertama mulai muncul.",
+      "pilihan": [
+        {
+          "text": "1. Kosong kok mas, duduk saja",
+          "benar": true
+        },
+        {
+          "text": "2. Balas sinis: 'Lu siapa sih?'",
+          "benar": false,
+          "alasan": "Kamu jadi memberi kesan sombong."
+        },
+        {
+          "text": "3. Gue pengen duduk sendiri",
+          "benar": false,
+          "alasan": "Rehan merasa kamu tidak ingin diganggu dan suasana jadi canggung."
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "narasi": "",
+      "dialog": "Kamu: 'Iya, kosong kok mas. Duduk saja, tidak apa-apa.'\n\nRehan: 'Makasih yaa! Oh iya, btw kenalin, namaku Rehan. Siapa namamu? Boleh kenalan gak?'\n\nKamu: 'Oh iyaa, salam kenal Rehan. Nama aku Wahyu.'\n\nRehan: 'Okeyy, salam kenal ya Wahyu. Btw kamu kok duduk sendiri sih? Udah kenal sama temen-temen sekelas belum?'",
+      "penjelasan": "",
+      "backgroundAndScene": "",
+      "pilihan": [
+        {
+          "text": "1. 'Iya aku belum ada kenalan dan temen disini'",
+          "benar": true
+        },
+        {
+          "text": "2. Langsung cuek dan pasang headset.",
+          "benar": false,
+          "alasan": "Kamu dianggap sombong."
+        },
+        {
+          "text": "3. Balas ketus: 'Biarin aja napa gw suka sendiri.'",
+          "benar": false,
+          "alasan": "Rehan jadi merasa kamu tidak nyaman diajak ngobrol."
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "narasi": "",
+      "dialog": "Kamu: 'Iya hehe, aku belum ada kenalan dan temen disini.'\n\nRehan: 'Oh gitu ya. Tenang aja, nanti aku kenalin kamu sama temen-temen. Kebetulan beberapa teman SMP-ku dulu sekolah juga di sini, bahkan ada yang sekelas sama kita. Jadi nanti aku kenalin kamu sama mereka ya.'",
+      "penjelasan": "",
+      "backgroundAndScene": "",
+      "pilihan": [
+        {
+          "text": "1. 'Okee makasih ya Rehan'",
+          "benar": true
+        },
+        {
+          "text": "2. 'Ahh gpp deh, aku bisa kenalan sendiri kok'",
+          "benar": false,
+          "alasan": "Jawabanmu terdengar seperti menolak niat baik Rehan."
+        },
+        {
+          "text": "3. 'Iya makasih ya Rehan, tapi aku males kenalan sama orang baru'",
+          "benar": false,
+          "alasan": "Rehan jadi sedikit bingung karena kamu terlihat menutup diri."
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "narasi": "",
+      "dialog": "Kamu: 'Okee makasih ya Rehan. Mungkin nanti pas bel istirahat kita bisa ke kantin bareng ya.'\n\nRehan: 'Iya, nanti pas istirahat kita jajan bareng. Kebetulan aku lupa bawa bekal hehe.'",
+      "penjelasan": "",
+      "backgroundAndScene": "",
+      "pilihan": [
+        null
+      ]
+    },
+    {
+      "id": 5,
+      "narasi": "Saat kamu dan Rehan masih berbincang, beberapa siswi masuk ke dalam kelas. Empat orang cewek berjalan menuju area bangku di dekat kalian. Salah satunya kemudian duduk di bangku depanmu, sementara teman-temannya memilih bangku yang masih kosong di sekitar sana.",
+      "dialog": "Vera: 'Eh Han, kamu ternyata di sini.'\n\nRehan: 'Lah Vera, iya nih. Kenalin juga, ini Wahyu. Baru kenalan tadi.'\n\nVera: 'Oalahh... jadi ini Wahyu.'\n\nVera: 'Hai Wahyu, aku Vera.'\n\nKamu: 'Oh iya, halo Vera.'",
+      "penjelasan": "",
+      "backgroundAndScene": "",
+      "pilihan": [
+        null
+      ]
+    },
+    {
+      "id": 6,
+      "narasi": "",
+      "dialog": "Vera: 'Eh iya Wahyu, kenalin juga temen-temenku. Yang di sebelahku ini namanya Febri.'\n\nFebri: 'Haii.'\n\nKamu: 'Halo.'\n\nVera: 'Terus yang di seberang kamu itu Lala.'\n\nLala: 'Hai...(ekspresi sedikit malu)'\n\nKamu: 'Hai.'\n\nVera: 'Nah, kalau yang di samping Lala itu Sera.'\n\nSera: 'Halo Wahyu.'\n\nKamu: 'Halo juga.'",
+      "penjelasan": "",
+      "backgroundAndScene": "",
+      "pilihan": [
+        {
+          "text": "1. 'Yang namanya Lala cantik juga ya'",
+          "benar": false,
+          "alasan": "Kamu terlalu terang-terangan padahal baru saja kenal. Lala menjadi salah tingkah dan sedikit tidak nyaman."
+        },
+        {
+          "text": "2. 'Okee bakal gw hafalin.'",
+          "benar": false,
+          "alasan": "Cara bicaramu terdengar terlalu kaku sehingga suasana jadi sedikit aneh."
+        },
+        {
+          "text": "3. 'Oh gapeduli sih sebenernya.'",
+          "benar": false,
+          "alasan": "Jawabanmu membuat mereka merasa tidak dihargai."
+        },
+        {
+          "text": "4. 'Kalian udah saling kenal ya?'",
+          "benar": true
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "narasi": "",
+      "dialog": "Kamu: 'Kalian udah saling kenal ya? Padahal kan baru hari pertama masuk sekolah.'\n\nVera: 'Iya nih, kita udah kenal dari lama kok.'\n\nFebri: 'Dari lama apaan, Ver? Kita baru kenalan tadi pagi.'\n\nVera: 'Hahaha iya iya. Maksudku dari tadi pagi pas ketemu di gerbang.'\n\nSera: 'Baru beberapa jam udah ngomongnya kayak temenan dari kecil aja.'\n\nVera: 'Ya kan biar kedengerannya kompak.'\n\nKamu: 'Oh gitu ya, aku kira kalian udah kenal karena satu sekolah dulunya.'\n\nVera: 'Enggak kok, kita beda sekolah dulunya.'\n\nFebri: 'Kebetulan aja tadi ketemu di gerbang terus ngobrol.'\n\nRehan: 'Cepet juga kalian akrabnya.'\n\nVera: 'Iyalah, biar dikelas gak diem dieman karna gaada yang dikenal haha.'",
+      "penjelasan": "",
+      "backgroundAndScene": "",
+      "pilihan": [
+        null
+      ]
+    },
+{
+      "id": 8,
+      "narasi": "Obrolan mereka berlanjut santai. Di tengah percakapan, kamu beberapa kali merasa seseorang memperhatikanmu. Awalnya kamu mengabaikannya, tetapi ketika menoleh sedikit, kamu menyadari kalau Lala beberapa kali melihat ke arahmu. Setiap kali hampir ketahuan, pandangannya langsung berpindah ke tempat lain. Vera yang duduk di depanmu rupanya juga mulai menyadari hal tersebut.",
+      "dialog": "Vera: 'Eh...'\n\nFebri: 'Kenapa?'\n\nVera tidak langsung menjawab. Dia malah melihat ke arah Lala lalu kembali melihatmu.\n\nVera: 'Lala, kenapa mandangin Wahyu terus dari tadi?'\n\nLala: 'Hah?! Siapa yang mandangin?'\n\nSera: 'Hmm...'\n\nLala: 'Apaan sih, enggak tau.'",
+      "penjelasan": "",
+      "backgroundAndScene": "",
+      "pilihan": [
+        {
+          "text": "1. '(Lihat balik ke Lala)'",
+          "benar": true
+        },
+        {
+          "text": "2. 'Kenapa lihat-lihat? Ada utang kah?'",
+          "benar": false,
+          "alasan": "Ucapanmu membuat suasana yang tadinya santai menjadi sedikit canggung."
+        },
+        {
+          "text": "3. '(Diam saja)'",
+          "benar": false,
+          "alasan": "Kamu memilih tidak merespons sehingga momen tersebut berlalu begitu saja."
+        },
+        {
+          "text": "4. 'Ada apa Lala?'",
+          "benar": false,
+          "alasan": "Lala jadi malu karena merasa ketahuan sedang memperhatikanmu."
+        }
+      ]
+    },
+    {
+      "id": 9,
+      "narasi": "Kamu akhirnya melihat balik ke arah Lala. Tanpa sengaja pandangan kalian bertemu tepat selama beberapa detik. Untuk sesaat tidak ada yang berbicara. Lala terlihat kaget karena tidak menyangka kamu akan membalas tatapannya. Dia langsung menundukkan kepala dan memalingkan wajah. Kamu yang ikut merasa canggung juga refleks mengalihkan pandangan ke arah meja.",
+      "dialog": "Vera: 'Lohhh... kok malah saling lihat terus buang muka gitu?'\n\nFebri tertawa kecil: 'Waduh.'\n\nLala: 'Apaan sih kalian!'\n\nVera: 'Ohhh jangan-jangan kamu suka Wahyu yaa, La? Hihiii 🤭'\n\nLala: 'HAH?! ENGGAK!'\n\nSera: 'Kenceng banget jawabnya.'\n\nLala: 'Aku cuma... ehm...'\n\nVera: 'Cuma apa nih?'\n\nLala: 'Nggak tau deh! Apaan sih Vera.'\n\nVera: 'Hahaha lucu banget sih. Baru kenal udah saling tatap gitu, mana dua-duanya langsung malu lagi.'",
+      "penjelasan": "",
+      "backgroundAndScene": "",
+      "pilihan": [
+        {
+          "text": "1. (Pasang muka bingung)",
+          "benar": false,
+          "alasan": "Ekspresi bingungmu malah membuat Lala semakin malu karena merasa kamu mempertanyakan tingkahnya."
+        },
+        {
+          "text": "2. Diam saja lalu buka buku",
+          "benar": true
+        },
+        {
+          "text": "3. 'Lala, kamu suka aku yaa?'",
+          "benar": false,
+          "alasan": "Kamu terlalu cepat menanyakan hal tersebut sehingga Lala semakin salah tingkah."
+        }
+      ]
+    },
+    {
+      "id": 10,
+      "narasi": "Daripada ikut memperpanjang candaan Vera, kamu memilih diam dan membuka buku yang ada di atas meja. Kamu berpura-pura membaca meskipun sebenarnya masih sedikit canggung dengan kejadian barusan. Dari arah depan terdengar Vera masih tertawa kecil.",
+      "dialog": "Kamu: '...'\n\nVera: 'Wahyu malah pura-pura sibuk sekarang.'\n\nFebri: 'Udah Ver, kasihan dua-duanya malu tuh.'\n\nLala: 'Nah iya, diem deh kalian.'\n\nRehan tersenyum kecil: 'Baru hari pertama kelas udah rame banget.'",
+      "penjelasan": "",
+      "backgroundAndScene": "",
+      "pilihan": [
+        null
+      ]
+    }
+  ]
+}

@@ -1,0 +1,48 @@
+{
+  "expo": {
+    "name": "First Love",
+    "slug": "first-love",
+    "version": "0.1.0",
+    "orientation": "portrait",
+    "icon": "./assets/generated/ui/app-icon.png",
+    "userInterfaceStyle": "dark",
+    "newArchEnabled": true,
+    "splash": {
+      "image": "./assets/generated/ui/app-icon.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#07182F"
+    },
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.ryudev.firstlove"
+    },
+    "android": {
+      "package": "com.ryudev.firstlove",
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/generated/ui/app-icon.png",
+        "backgroundColor": "#07182F"
+      },
+      "edgeToEdgeEnabled": true,
+      "predictiveBackGestureEnabled": false
+    },
+    "androidStatusBar": {
+      "hidden": true,
+      "translucent": true,
+      "barStyle": "light-content",
+      "backgroundColor": "#00000000"
+    },
+    "web": {
+      "favicon": "./assets/generated/ui/app-icon.png"
+    },
+    "plugins": [
+      "expo-asset",
+      [
+        "expo-navigation-bar",
+        {
+          "visibility": "hidden",
+          "behavior": "overlay-swipe"
+        }
+      ]
+    ]
+  }
+}

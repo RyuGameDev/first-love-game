@@ -1,0 +1,14 @@
+node_modules/
+.expo/
+.expo-scaffold/
+dist/
+dist-web*/
+artifacts/
+web-build/
+tmp/
+*.log
+.DS_Store
+
+# User-provided working references: never ship in cloud build context.
+assets/t pose models/
+assets/rancangan ui wajib beda hanya referensi/
