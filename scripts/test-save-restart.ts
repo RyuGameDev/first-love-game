@@ -10,11 +10,11 @@ import {
 const previous = {
   ...createDefaultSave(),
   currentNode: "c1_end",
-  checkpoint: { chapterId: chapter1.id, nodeId: "c1_s4_choice" },
+  checkpoint: { chapterId: chapter1.id, nodeId: "p21_scene_19b_b01" },
   completedChapters: [chapter1.id, "chapter_2"],
   wrongAttempts: {
-    "c1_s1_choice:hostile": 2,
-    "c1_s4_choice:debt": 1,
+    "p01_scene_1_choice:p01_scene_1_c2": 2,
+    "p21_scene_19b_choice:p21_scene_19b_c2": 1,
     "c2_s1_choice:wrong": 4,
   },
   settings: { hapticsEnabled: false, reduceMotion: true },

@@ -9,7 +9,7 @@ import { ChapterImageWarmup } from "./src/components/ChapterImageWarmup";
 import { EndingScreen } from "./src/screens/EndingScreen";
 import { HomeScreen } from "./src/screens/HomeScreen";
 import { StoryScreen } from "./src/screens/StoryScreen";
-import { chapter1 } from "./src/story/chapter1";
+import { chapter1, chapter1EndNode } from "./src/story/chapter1";
 import { createInitialStoryState, getCurrentNode, storyReducer } from "./src/story/engine";
 import type { StoryState } from "./src/story/types";
 import {
@@ -159,7 +159,13 @@ export default function App() {
         if (session !== saveSessionRef.current) return;
         const base = saveRef.current ?? createDefaultSave();
         const wrongAttempts = { ...base.wrongAttempts };
-        if (storyState.phase === "choice_result" && storyState.outcome === "fail") {
+        // A failed selection can now span several reaction beats. Count the
+        // attempt only on the initial result state, never on later ADVANCEs.
+        if (
+          storyState.phase === "choice_result"
+          && storyState.outcome === "fail"
+          && storyState.reactionBeatIndex === 0
+        ) {
           const attemptKey = `${storyState.choiceNodeId}:${storyState.selectedChoiceId}`;
           wrongAttempts[attemptKey] = (wrongAttempts[attemptKey] ?? 0) + 1;
         }
@@ -309,7 +315,7 @@ export default function App() {
   }, [playMenuBgm, screen]);
 
   const currentNode = useMemo(() => getCurrentNode(state), [state]);
-  const endingNode = currentNode.kind === "end" ? currentNode : chapter1.nodes.c1_end;
+  const endingNode = currentNode.kind === "end" ? currentNode : chapter1EndNode;
 
   return (
     <SafeAreaProvider>
@@ -337,7 +343,14 @@ export default function App() {
         <StoryScreen
           state={state}
           reduceMotion={save?.settings.reduceMotion ?? false}
-          onAdvance={() => dispatch({ type: "ADVANCE", expectedNodeId: state.currentNodeId, expectedPhase: state.phase })}
+          onAdvance={() => dispatch({
+            type: "ADVANCE",
+            expectedNodeId: state.currentNodeId,
+            expectedPhase: state.phase,
+            expectedReactionBeatIndex: state.phase === "choice_result"
+              ? state.reactionBeatIndex
+              : undefined,
+          })}
           onChoose={(choiceId) => dispatch({
             type: "SELECT_CHOICE",
             choiceId,

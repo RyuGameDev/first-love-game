@@ -25,7 +25,7 @@ Kebutuhan produk yang tidak boleh hilang:
 - tombol reset chapter berbentuk bundar berada pada header kartu dan selalu membuka warning konfirmasi terlebih dahulu; **BATAL** menutup warning tanpa perubahan, sedangkan **YA, HAPUS** hanya menghapus progres chapter tersebut dan pemain tetap berada di daftar chapter;
 - reset Chapter 1 mengembalikan pointer chapter itu ke entry serta membersihkan checkpoint, status selesai, dan hitungan pilihan salah miliknya, tetapi wajib mempertahankan pengaturan pemain dan progres chapter lain; reset menu tidak boleh otomatis membuka Story;
 - pilihan yang benar langsung melanjutkan cerita tanpa kartu, toast, atau teks konfirmasi keberhasilan seperti “momen tersimpan”;
-- pilihan yang salah berhenti pada layar **MOMEN INI BERAKHIR** dengan aksi **COBA LAGI** dan **KEMBALI KE MENU**; alasan authoring, copy reaksi, “Gagal Bro”, timer, serta auto-retry tidak boleh ditampilkan;
+- pilihan yang salah lebih dahulu memainkan seluruh rangkaian reaksi yang ditulis pada `nextDialogBeforeGameOver`, lalu berhenti pada layar stabil **MOMEN INI BERAKHIR** dengan aksi **COBA LAGI** dan **KEMBALI KE MENU**; alasan mentah `alasan`, copy “Gagal Bro”, timer, serta auto-retry tidak boleh ditampilkan;
 - mimik dapat berubah pada setiap pergantian dialog, respons pilihan, atau beat emosional;
 - satu emosi boleh dan sebaiknya mempunyai beberapa varian, misalnya `cheerful_01`, `cheerful_02`, dan `cheerful_03`, agar sprite tidak terasa berulang;
 - wajah setiap karakter harus tetap konsisten dengan lembar modelnya dalam semua ekspresi dan pose;
@@ -105,7 +105,7 @@ Semua aset karakter yang tampil di aplikasi wajib memakai warna seragam SMA Indo
 - ikat pinggang dan sepatu tetap hitam, sedangkan kemeja tetap putih;
 - lipatan, bayangan, highlight, dan pengaruh cahaya boleh membuat abu-abu lebih gelap atau terang, tetapi bawahan tidak boleh kembali terbaca biru/navy.
 
-Canon warna ini berlaku untuk seluruh 32 PNG runtime di `assets/generated/characters/`: 30 sprite gameplay dan dua key art Home. Lembar model/T-pose di `assets/t pose models/` adalah referensi identitas wajah, tubuh, dan desain; **jangan mengedit lembar referensi tersebut** hanya untuk mengganti warna bawahan. Bila warna bawahan pada lembar model berbeda, canon abu-abu runtime di atas yang harus diikuti sambil tetap menjaga siluet dan detail seragam.
+Canon warna ini berlaku untuk seluruh 41 PNG runtime di `assets/generated/characters/`: 39 sprite gameplay dan dua key art Home. Tiga puluh sprite gameplay awal merupakan recolor ter-mask dari snapshot lama, sedangkan sembilan varian baru dibuat langsung dengan bawahan abu-abu. Lembar model/T-pose di `assets/t pose models/` adalah referensi identitas wajah, tubuh, dan desain; **jangan mengedit lembar referensi tersebut** hanya untuk mengganti warna bawahan. Bila warna bawahan pada lembar model berbeda, canon abu-abu runtime di atas yang harus diikuti sambil tetap menjaga siluet dan detail seragam.
 
 ## Aturan mutlak konsistensi wajah
 
@@ -159,7 +159,7 @@ assets/generated/characters/vera/cheerful_02.png
 
 Aturan penamaan:
 
-- gunakan vocabulary pada type `Emotion` di `src/story/types.ts`. Saat ini: `neutral`, `friendly`, `curious`, `cheerful`, `teasing`, `shy`, `flustered`, `confused`, `awkward`, `reserved`, `warm`, `surprised`, dan `calm`;
+- gunakan vocabulary pada type `Emotion` di `src/story/types.ts`. Saat ini: `neutral`, `friendly`, `curious`, `cheerful`, `teasing`, `shy`, `flustered`, `confused`, `awkward`, `reserved`, `warm`, `surprised`, `calm`, `sleepy`, dan `annoyed`;
 - bila cerita membutuhkan emosi baru seperti `sad` atau `worried`, tambahkan secara eksplisit ke type dan registry dalam perubahan yang sama; jangan menyelipkan string bebas;
 - nomor selalu dua digit mulai dari `_01`;
 - nomor menunjukkan variasi acting dalam emosi yang sama, bukan intensitas dan bukan urutan cerita;
@@ -192,7 +192,7 @@ tmp/
 └── imagegen/              # Hasil antara/chroma; bukan aset runtime
 ```
 
-Snapshot 32 aset runtime sebelum koreksi warna seragam disimpan secara recoverable di `tmp/uniform-navy-backup-20260814/`. Folder ini hanya sumber pembanding/rollback lokal dan tidak boleh diimpor ke aplikasi atau dimasukkan ke artefak rilis.
+Snapshot 32 aset runtime awal sebelum koreksi warna seragam disimpan secara recoverable di `tmp/uniform-navy-backup-20260814/`. Folder ini hanya menjadi pembanding/rollback bagi 30 sprite gameplay awal dan dua key art Home; sembilan varian ekspresi baru memang tidak mempunyai pasangan snapshot. Folder tersebut tidak boleh diimpor ke aplikasi atau dimasukkan ke artefak rilis.
 
 ### Referensi tidak boleh ikut dikirim
 
@@ -230,25 +230,25 @@ Pilihan cerita:
 - gunakan ID stabil untuk chapter, scene/node, dan choice; save bergantung pada ID tersebut;
 - teks pilihan dalam data tidak perlu diberi awalan `1.`, `2.`, dan seterusnya bila UI sudah menomori;
 - choice yang benar langsung menuju node/beat berikutnya; jangan menyisipkan result card, toast, modal sukses, atau copy seperti “momen tersimpan”;
-- choice salah boleh tetap menyimpan `feedback`/`reaction.text` sebagai metadata authoring dan menambah wrong-attempt bila digunakan, tetapi UI tidak membacakan metadata tersebut; renderer membuka state statis **MOMEN INI BERAKHIR**;
+- choice salah menyimpan `feedback`/`reaction.text` sebagai fallback metadata authoring dan `reaction.beats` sebagai urutan narasi/dialog yang benar-benar dimainkan; setelah beat terakhir renderer membuka state statis **MOMEN INI BERAKHIR**;
 - retry harus kembali ke keputusan yang relevan, bukan menghapus semua progress;
-- state gagal tidak berpindah sendiri: **COBA LAGI** menjalankan retry checkpoint dan **KEMBALI KE MENU** membuka daftar chapter; tidak ada “Gagal Bro”, teks alasan/reaksi, fase reaksi karakter, countdown, atau auto-retry.
+- state Game Over tidak berpindah sendiri: **COBA LAGI** menjalankan retry checkpoint dan **KEMBALI KE MENU** membuka daftar chapter; dialog reaksi authored terjadi sebelum state ini, tetapi tidak ada “Gagal Bro”, teks mentah `alasan`, countdown, atau auto-retry.
 
-## Materi Chapter 1 yang diberikan
+## Sumber dan cakupan Chapter 1 matang
 
-Judul kerja asli: `Chapter 1 - Day 1 Murid SMA`. Bentuk Indonesia yang disarankan tanpa mengubah makna: `Chapter 1 — Hari Pertama Masuk SMA`.
+Sumber authoring Chapter 1 adalah `planstories/chapter1.json`, dengan judul kerja `Chapter 1 - Day 1 Murid SMA`. File ini tetap milik penulis: boleh diedit manual, tidak boleh ditimpa oleh generator, formatter yang mengubah struktur, atau hasil graph runtime. Adapter `src/story/chapter1Plan.ts` membacanya secara read-only, meratakan grup adegan bersarang, menerima ID tampilan yang berulang, membersihkan format dasar, dan memberi `runtimeKey` unik berdasarkan urutan. Compiler `src/story/chapter1.ts` kemudian membentuk graph typed, stage, ekspresi, pilihan, reaksi gagal, progress, dan ending.
 
-Materi dari penulis saat ini berhenti setelah adegan 5. Jangan menulis adegan 6 atau kelanjutan hubungan Wahyu–Lala tanpa materi/izin baru.
+Snapshot plan matang saat dokumentasi ini diperbarui menghasilkan:
 
-| Adegan | Beat utama | Choice benar |
-| --- | --- | --- |
-| 1 | Setelah dua tahun libur karena pandemi COVID-19, Wahyu kembali ke sekolah, duduk di bangku kedua dari belakang, lalu Rehan meminta duduk di sebelahnya. | “Kosong kok, Mas. Duduk saja.” |
-| 2 | Rehan memperkenalkan diri dan bertanya mengapa Wahyu sendirian serta apakah ia sudah mengenal teman sekelas. | “Iya, aku belum punya kenalan atau teman di sini.” |
-| 3 | Vera datang bersama Febri, Lala, dan Sera. Mereka berkenalan dengan Wahyu. | “Kalian sudah saling kenal, ya?” |
-| 4 | Vera menjelaskan mereka baru berkenalan di gerbang, lalu menggoda Lala yang terus memandang Wahyu. | `(Lihat balik ke Lala.)` |
-| 5 | Tatapan Wahyu dan Lala bertemu; keduanya malu dan berpaling. Vera menggoda mereka. | `Diam saja, lalu buka buku.` |
+- 31 segmen adegan terurut;
+- 21 node pilihan dengan 73 opsi: 21 benar dan 52 salah;
+- 343 node runtime yang seluruhnya terjangkau;
+- 464 beat reaksi gagal authored setelah normalisasi;
+- alur lokasi `kelas → kantin → kelas → koridor → langit sore/keluar sekolah`.
 
-Pilihan salah dan alasan yang diberikan penulis tetap tersimpan sebagai metadata struktur cerita. Copy metadata boleh dirapikan ejaan/tandanya, tetapi konsekuensi dan maksud pilihan tidak boleh diubah; metadata alasan tersebut tidak ditampilkan pada Game Over.
+ID adegan manual boleh berulang; identitas runtime tidak memakai ID tampilan itu secara langsung. Contohnya entry saat ini adalah `p01_scene_1_b01`, sedangkan ending tetap `c1_end`. Setiap jawaban benar selalu disisipkan sebagai ucapan/aksi Wahyu sebelum beat berikutnya. Setiap jawaban salah menyisipkan jawaban pemain bila belum ada, memainkan seluruh `nextDialogBeforeGameOver`, lalu masuk ke Game Over stabil. `alasan` tetap metadata authoring dan tidak dibacakan sebagai pesan gagal.
+
+Peran `Guru`, `Penjual`, dan `Murid-murid` dapat mempunyai nameplate/dialog tanpa portrait; enam karakter visual tetap Wahyu, Rehan, Vera, Febri, Lala, dan Sera. Compiler memilih varian ekspresi secara deterministik dari speaker, teks, cue, urutan adegan, dan ordinal beat. Normalisasi/copyedit runtime tidak boleh ditulis balik ke JSON manual.
 
 ### Normalisasi typo yang sudah diputuskan
 
@@ -283,7 +283,7 @@ src/
 ├── components/     # Stage, background hidup, panel dialog/choice/fail-result, top bar, button
 ├── system/         # Lifecycle immersive status/navigation bar Android
 ├── preloadChapterAssets.ts # Gate cache gambar sebelum StoryScreen dirender
-├── story/          # Tipe, chapter/node, validasi, dan aturan traversal
+├── story/          # Adapter plan, compiler graph, tipe, validasi, dan traversal
 └── storage/
     ├── types.ts    # Schema save dan settings
     └── save.ts     # Validasi serta adapter AsyncStorage
@@ -291,7 +291,7 @@ src/
 
 Pemisahan yang harus dijaga:
 
-- copy dan graph cerita berada di `src/story/`, bukan ditanam sebagai rangkaian `if` panjang dalam komponen;
+- outline/copy sumber Chapter 1 berada di `planstories/chapter1.json`; adapter dan graph hasil kompilasi berada di `src/story/`, bukan ditanam sebagai rangkaian `if` panjang dalam komponen;
 - screens merangkai state dan layout;
 - components bersifat presentasional bila memungkinkan;
 - `src/assets.ts` menghubungkan key cerita ke `require()` statis;
@@ -300,7 +300,7 @@ Pemisahan yang harus dijaga:
 
 `LivingBackground` menerjemahkan `stage.transition` dan `stage.cameraMotion` menjadi crossfade/soft-fade dan gerakan kamera lembut (`ambient_drift`, `look_around`, `drift_left`, `drift_right`, atau `push_in`). Arahan itu dekoratif: tidak boleh mengubah state cerita. Jika `reduceMotion` aktif, renderer menghentikan gerak dan memakai tampilan statis.
 
-`StoryScreen` tidak boleh dipasang sebelum gerbang gambar Chapter 1 selesai. Gerbang ini sengaja mempunyai dua tahap. `preloadChapter1Assets` memuat semua background, key art, dan varian sprite melalui `Asset.loadAsync` lalu mempertahankan referensinya sebagai cache file/disk. Setelah itu `ChapterImageWarmup` memasang satu `Image` React Native tersembunyi pada satu waktu dan baru maju setelah menerima `onLoad` native untuk set pembuka/first-use. Set decode awal saat ini berisi tepat delapan modul: background kelas serta tujuh portrait first-use (`wahyu/neutral_01`, `lala/shy_01`, `rehan/curious_02`, `rehan/friendly_03`, `wahyu/neutral_02`, `wahyu/shy_01`, dan `vera/cheerful_01`). Dengan `neutral_01`, `neutral_02`, dan `shy_01`, seluruh varian Wahyu yang di-author pada lima layar choice sudah masuk warmup native sehingga layar pilihan tidak perlu mempertahankan portrait lawan bicara sebelumnya saat ekspresi Wahyu masih didecode. Cara ini membuktikan bitmap awal sudah melewati decode Android tanpa mencoba menahan seluruh sprite resolusi tinggi dalam RAM sekaligus.
+`StoryScreen` tidak boleh dipasang sebelum gerbang gambar Chapter 1 selesai. Gerbang ini sengaja mempunyai dua tahap. `preloadChapter1Assets` memuat seluruh registry background, key art, dan varian sprite melalui `Asset.loadAsync` lalu mempertahankan referensinya sebagai cache file/disk. Setelah itu `ChapterImageWarmup` memasang satu `Image` React Native tersembunyi pada satu waktu dan baru maju setelah menerima `onLoad` native untuk set pembuka/first-use. Set decode awal saat ini berisi 12 modul: lima background Chapter 1 (`classroomTeacherDesk`, `classroomMorning`, `schoolCafeteria`, `schoolCorridor`, `afternoonSky`) serta tujuh portrait first-use (`wahyu/neutral_01`, `lala/shy_01`, `rehan/curious_02`, `rehan/friendly_03`, `wahyu/neutral_02`, `wahyu/shy_01`, dan `vera/cheerful_01`). Cara ini membuktikan bitmap lokasi dan portrait awal sudah melewati decode Android tanpa mencoba menahan seluruh sprite resolusi tinggi dalam RAM sekaligus; ekspresi lain tetap decode-gated oleh `CharacterStage` saat pertama dipakai.
 
 Pergantian mimik setelah scene dimulai dilindungi lagi di `CharacterStage`: portrait terakhir yang berhasil dimuat tetap terlihat ketika varian berikutnya milik **karakter yang sama** sedang decode, lalu portrait baru hanya dipromosikan setelah `onLoad`. Jika identitas aktor berubah, portrait pembicara lama langsung dilepas agar choice tidak pernah mem-flash lawan bicara sebelum Wahyu muncul; varian Wahyu untuk choice sudah dicakup warmup native. Kegagalan decode melakukan retry terbatas. Start, Continue, dan Replay harus melewati gerbang yang sama agar polygon serta teks tidak muncul sendirian ketika karakter belum siap. Jika tahap awal gagal, tetap berada di chapter select dan izinkan pemain mencoba kembali.
 
@@ -327,26 +327,26 @@ API yang tersedia adalah `createDefaultSave`, `createChapterRestartSave`, `isGam
 
 `hasChapterProgress` adalah sumber label CTA chapter. Fungsi ini menganggap chapter dapat dilanjutkan hanya bila chapter sudah selesai, memiliki checkpoint, `currentNode` sudah bukan entry, atau mempunyai wrong-attempt milik node chapter tersebut. Objek save yang hanya menyimpan settings/default entry tetap menghasilkan **MULAI**, bukan **LANJUTKAN**. Reset dari daftar chapter wajib memakai `createChapterRestartSave(..., { preserveActiveChapter: true })`, diantrekan setelah write lama agar reset menjadi write terakhir, lalu tetap berada pada `ChapterSelectScreen`.
 
-ID canon yang dipakai story dan default storage saat ini adalah chapter `chapter_1` dengan entry `c1_s1_narration`. Jangan mengganti ID tersebut hanya untuk merapikan nama; save mengandalkannya. Jika ID terpaksa berubah, naikkan schema atau buat migrasi/mapping eksplisit.
+ID canon yang dipakai story dan default storage saat ini adalah chapter `chapter_1` dengan entry `p01_scene_1_b01`. ID berikutnya dihasilkan deterministik dari `runtimeKey` plan dan suffix beat/choice/answer, sedangkan ending tetap `c1_end`. Jangan mengganti algoritme ID hanya untuk merapikan nama; save mengandalkannya. Jika ID terpaksa berubah setelah build dibagikan, naikkan schema atau buat migrasi/mapping eksplisit.
 
 ## Menambah chapter atau dialog
 
-1. Baca type dan chapter yang sudah ada di `src/story/`; ikuti bentuk data aktual, jangan membuat sistem kedua.
-2. Tentukan ID chapter dan ID node yang unik serta stabil. Jangan memakai posisi array sebagai identitas save.
-3. Pecah narasi dan setiap pergantian pembicara menjadi beat yang cukup kecil untuk mengubah sprite/mimik.
-4. Untuk beat dialog, tetapkan speaker, teks, karakter yang tampil, emosi, varian, background anime, dan target node sesuai type yang tersedia.
-5. Untuk node pilihan, berikan ID pilihan stabil, teks, target benar/salah, dan alasan kegagalan bila salah.
-6. Hubungkan semua target; pastikan tidak ada node buntu yang tidak disengaja atau target yang tidak ada.
-7. Daftarkan chapter pada registry/urutan chapter yang sudah digunakan aplikasi.
-8. Perbarui checkpoint dan completion hanya pada titik yang disengaja.
-9. Uji jalur benar, setiap jalur salah, retry, resume save, dan chapter selesai.
-10. Jangan melanjutkan kisah nyata melewati materi penulis. Gunakan placeholder teknis yang jelas bila integrasi perlu diuji, lalu jangan menganggap placeholder sebagai canon.
+1. Untuk Chapter 1, edit hanya outline manual `planstories/chapter1.json`; baca `src/story/chapter1Plan.ts`, `src/story/chapter1.ts`, dan `ingame.md` sebelum mengubah struktur key.
+2. Pertahankan JSON valid. `adegan` boleh mengandung grup array bersarang dan ID tampilan boleh berulang; urutan setelah flatten menentukan prefix `pNN`, jadi menyisipkan/memindahkan adegan mengubah ID save seluruh node sesudahnya.
+3. Pisahkan pembicara dalam `dialog` memakai paragraf kosong dan prefix yang dikenali: `Wahyu/Kamu`, `Rehan`, `Vera`, `Febri`, `Lala`, `Sera`, `Guru`, `Penjual`, atau `Murid-murid`.
+4. Isi setiap `pilihan` dengan teks, tepat satu `benar: true` per node pilihan, `alasan` untuk metadata gagal, serta `nextDialogBeforeGameOver` lengkap bagi opsi salah.
+5. Jangan menomori copy runtime secara manual; compiler membersihkan prefix nomor pilihan, menormalisasi copy ringan, memecah narasi panjang yang diarahkan, dan menyisipkan jawaban Wahyu bila perlu.
+6. Arah lokasi/background tetap dikompilasi di `src/story/chapter1.ts`; bila struktur lokasi plan berubah, perbarui mapping `visualForScene`, entry lokasi, motion, serta test checkpoint secara sadar.
+7. Bila speaker visual membutuhkan emosi baru, buat varian konsisten, tambahkan type dan registry statis, lalu audit aset; peran eksternal tetap tanpa portrait kecuali desain sengaja berubah.
+8. Jalankan validator graph, test seluruh jalur benar/salah, retry per lokasi, resume save, dan ending. Jangan hanya menguji happy path.
+9. Jangan menulis hasil normalisasi compiler kembali ke plan secara otomatis; `planstories/chapter1.json` tetap sumber manual penulis.
+10. Jangan melanjutkan kisah nyata melewati materi penulis. Placeholder teknis tidak otomatis menjadi canon.
 
 Saat menambah dialog, pilih ekspresi berdasarkan subteks, bukan hanya kata emosi. Dua kalimat “ceria” yang berurutan sebaiknya dapat memakai `cheerful_01` lalu `cheerful_02`, tetapi pilihan itu harus stabil selama pemain berada pada beat tersebut.
 
-Schema saat ini memakai union berdasarkan `kind`: `narration`, `dialogue`, `choice`, dan `end`. Setiap node membawa `stage` dan `progress`. `stage` menentukan `backgroundId`, daftar actor, posisi, varian ekspresi konkret, fokus/layer opsional, serta transisi. Reducer memindahkan choice benar langsung ke node pada `next`; `reaction` milik choice benar hanya metadata authoring dan tidak menghasilkan state/kartu sukses. Choice gagal tetap mempunyai `feedback` dan `reaction` untuk kompatibilitas data/authoring, lalu masuk ke state `choice_result`; UI Game Over sengaja tidak merender kedua copy tersebut dan menunggu tombol retry checkpoint atau kembali ke menu. Ikuti type aktual agar TypeScript dan validator dapat mendeteksi data yang terputus.
+Schema runtime memakai union berdasarkan `kind`: `narration`, `dialogue`, `choice`, dan `end`. Setiap node membawa `stage` dan `progress`. `stage` menentukan `backgroundId`, `locationId` semantik, daftar actor, posisi, varian ekspresi konkret, fokus/layer opsional, transisi, serta motion kamera. Reducer memindahkan choice benar langsung ke node `next`; `reaction` milik choice benar hanya metadata kompatibilitas dan tidak menghasilkan kartu sukses. Choice gagal mempunyai fallback `feedback`/`reaction.text` serta urutan `reaction.beats`; state `choice_result` memajukan beat itu dengan guard node/fase, baru menjadi Game Over manual sesudah beat terakhir.
 
-Rancangan manual Chapter 1 tersedia di `planstories/chapter1.json`. File tersebut milik penulis dan boleh diubah bebas sebagai outline; jangan menjalankan generator atau menimpanya dari graph runtime. Ketika revisi plan sudah disetujui, integrasikan perubahan itu secara sadar ke `src/story/chapter1.ts`, lalu jalankan validator graph dan QA gameplay.
+Rancangan manual Chapter 1 tersedia di `planstories/chapter1.json`. File tersebut milik penulis dan boleh diubah sebagai outline; jangan menjalankan generator atau menimpanya dari graph runtime. Karena adapter mengimpor JSON itu langsung, perubahan valid akan masuk melalui compiler pada build/Metro berikutnya. Perubahan schema, lokasi, aturan copyedit, atau ekspresi tetap harus diintegrasikan secara sadar ke adapter/compiler, lalu diverifikasi dengan `npm run validate:story` dan `npm run test:story-flow`.
 
 ## Menambah aset karakter atau background
 
@@ -417,13 +417,15 @@ Pemeriksaan sebelum handoff/release:
 ```bash
 npm run typecheck
 npm run validate:story
+npm run test:story-flow
+npm run test:save-restart
 npm run audit:uniforms
 npx expo-doctor
 ```
 
-`validate:story` memeriksa graph Chapter 1 melalui `scripts/validate-story.ts` dan harus dijalankan setelah mengubah node/choice. Script mencetak issue dan keluar nonzero bila graph invalid.
+`validate:story` memeriksa graph Chapter 1 melalui `scripts/validate-story.ts` dan harus dijalankan setelah mengubah plan, compiler, node, atau choice. Script mencetak issue dan keluar nonzero bila graph invalid. `test:story-flow` menelusuri seluruh rute benar sampai ending dan seluruh 52 cabang gagal, termasuk urutan reaction beat, Game Over stabil, dan retry.
 
-`audit:uniforms` memeriksa tepat 32 PNG runtime berformat RGBA dengan sudut transparan. Untuk 30 sprite gameplay, pemeriksaan juga membandingkannya dengan snapshot navy di `tmp/uniform-navy-backup-20260814/`: canvas dan alpha harus sama, 44% bagian atas harus identik, serta perubahan bawahan harus cukup luas dan tetap netral abu-abu. Dua key art Home juga berasal dari snapshot lama yang disetujui dan direcolor secara deterministik hanya pada celana/rok; wajah, rambut, kemeja, pose, alpha, kaki, dan sepatu tidak boleh berubah.
+`audit:uniforms` memeriksa tepat 41 PNG runtime berformat RGBA dengan sudut transparan. Tiga puluh sprite gameplay awal dibandingkan dengan snapshot navy di `tmp/uniform-navy-backup-20260814/`: canvas dan alpha harus sama, 44% bagian atas harus identik, serta perubahan bawahan harus cukup luas dan tetap netral abu-abu. Sembilan varian baru tidak mempunyai snapshot; script memvalidasi nama yang diharapkan, canvas per karakter, RGBA, sudut transparan, keberadaan region bawahan abu-abu, dan membatasi pixel navy. Dua key art Home tetap termasuk set snapshot awal.
 
 `npm run test:save-restart` memeriksa bahwa reset terarah mengembalikan Chapter 1 ke entry, membuang completion/checkpoint/attempt Chapter 1, tetapi mempertahankan settings dan progres chapter lain. Secara UI, jalur ini baru boleh dipanggil setelah warning dikonfirmasi dan tidak boleh menavigasi keluar dari daftar chapter.
 
@@ -436,7 +438,7 @@ Satu scene baru belum selesai sampai:
 - semua node dan target choice valid;
 - jalur benar, seluruh jalur gagal, dan retry telah diuji;
 - setiap speaker/beat mempunyai ekspresi yang sesuai;
-- pilihan benar langsung melanjutkan beat cerita tanpa UI konfirmasi sukses, sedangkan pilihan salah berhenti pada **MOMEN INI BERAKHIR** dengan tombol retry dan kembali ke menu tanpa alasan/reaksi otomatis;
+- pilihan benar langsung melanjutkan beat cerita tanpa UI konfirmasi sukses, sedangkan pilihan salah memainkan semua reaction beat authored lalu berhenti pada **MOMEN INI BERAKHIR** dengan tombol retry dan kembali ke menu tanpa alasan mentah atau perpindahan otomatis;
 - varian tidak berubah acak saat re-render;
 - sprite lolos perbandingan identitas dengan model dan sprite netral;
 - karakter tampil sebagai bust/upper-body dan background memiliki gaya sekolah anime yang konsisten;
@@ -446,21 +448,21 @@ Satu scene baru belum selesai sampai:
 - copy telah dinormalisasi tanpa mengubah fakta cerita;
 - perubahan canon dan status aset tercatat di README.
 
-## Status saat ini - 15 Agustus 2026
+## Status saat ini — 16 Agustus 2026
 
 Sudah tersedia di workspace saat panduan ini ditulis:
 
 - bahan referensi T-pose untuk tujuh karakter;
 - tujuh gambar referensi UI yang wajib diperlakukan hanya sebagai referensi;
-- dua background runtime sekolah anime baru hasil built-in image generator: `classroom-anime-day-v2.png` dan `school-courtyard-anime-day-v2.png`; registry tidak lagi memakai background painterly lama;
+- enam background runtime terdaftar: dua aset sekolah awal serta empat latar Chapter 1 matang (`classroom-teacher-desk-anime-day-v1.png`, `school-cafeteria-anime-day-v1.png`, `school-corridor-anime-day-v1.png`, dan `afternoon-sky-anime-v1.png`);
 - ikon aplikasi generated;
 - registry background/sprite statis di `src/assets.ts`;
 - dua key art opening full-body konsisten (`home/wahyu_full.png` dan `home/lala_full.png`) dipulihkan dari key art lama yang disetujui, lalu direcolor deterministik hanya pada celana/rok; keduanya mempunyai tubuh dan sepatu utuh, sementara wajah, rambut, kemeja, pose, alpha, dasi navy, sepatu hitam, serta kaus kaki navy Lala tetap identik dengan sumber;
-- 30 sprite transparan untuk Wahyu, Rehan, Vera, Lala, Febri, dan Sera; seluruh celana/rok runtime telah dikoreksi dari navy ke abu-abu netral SMA sekitar `#70757C` memakai mask deterministik agar alpha, wajah, rambut, kemeja, dasi, canvas, dan pixel bagian atas tetap identik dengan sumber;
-- total 32/32 aset karakter runtime sudah mengikuti canon bawahan abu-abu melalui recolor ter-mask; sumber navy tersimpan di `tmp/uniform-navy-backup-20260814/` untuk audit/rollback lokal;
+- 39 sprite transparan untuk Wahyu, Rehan, Vera, Lala, Febri, dan Sera: 30 sprite awal hasil recolor ter-mask plus sembilan varian baru (`wahyu/warm_01`, `rehan/sleepy_01`, `febri/cheerful_01`, `febri/teasing_01`, `febri/surprised_01`, `lala/annoyed_01`, `lala/warm_01`, `sera/friendly_01`, dan `sera/teasing_01`);
+- total 41 aset karakter runtime mengikuti canon bawahan abu-abu: 39 sprite gameplay dan dua key art Home. Snapshot navy berisi 32 aset awal untuk audit/rollback lokal; sembilan varian baru diaudit tanpa pasangan backup;
 - persistence save/settings tervalidasi di `src/storage/`;
 - aplikasi Expo SDK 54 dengan entry `App.tsx` dan alur `Home → Daftar Chapter → Story`; tombol Mulai/Lanjutkan pada home membuka `ChapterSelectScreen`, dan tombol kembali dari story juga menuju daftar chapter;
-- kartu Chapter 1 memakai thumbnail 16:9 yang mengisi frame, tombol utama **MULAI** bila tidak ada progres nyata dan **LANJUTKAN** bila `hasChapterProgress` mendeteksi progres. Ikon restart bundar di kanan header membuka warning **MULAI ULANG CHAPTER 1?**; **YA, HAPUS** mengembalikan pointer ke `c1_s1_narration`, membuang checkpoint/completion/wrong-attempt Chapter 1, mempertahankan settings/data chapter lain, dan tetap berada di daftar chapter;
+- kartu Chapter 1 memakai thumbnail 16:9 yang mengisi frame, tombol utama **MULAI** bila tidak ada progres nyata dan **LANJUTKAN** bila `hasChapterProgress` mendeteksi progres. Ikon restart bundar di kanan header membuka warning **MULAI ULANG CHAPTER 1?**; **YA, HAPUS** mengembalikan pointer ke `p01_scene_1_b01`, membuang checkpoint/completion/wrong-attempt Chapter 1, mempertahankan settings/data chapter lain, dan tetap berada di daftar chapter;
 - Home memakai `homeSprites.wahyu` dan `homeSprites.lala`, dua key-art transparan khusus full-body dengan komposisi opening yang disetujui: Wahyu di kiri dan terpotong alami oleh tepi layar, sedangkan Lala berada di kanan pada tinggi visual yang seimbang. Kaki dan sepatu tetap lengkap; bagian bawah keduanya sengaja diteruskan ke belakang CTA foreground, sehingga tombol menutupi kaki secara alami tanpa membuat karakter seolah berdiri di atas tombol. Render satu `Image` per karakter pada rasio native dengan `resizeMethod="scale"` dan `fadeDuration={0}`; jangan mengembalikan `scaleX`/`scaleY`, rotasi runtime, salinan outline tint, atau panel `castHalo`. Footer status `CERITA BARU`/progres tetap dihapus;
 - state UI telah diselaraskan dengan struktur rancangan: home dengan duo karakter/logo/tombol tunggal; chapter berupa satu kartu sinopsis; narasi upper-middle; dialogue cream dengan name tab; choice berupa tiga-empat bar biru; dan Game Over statis **MOMEN INI BERAKHIR** dengan dua tombol aksi;
 - `CharacterStage` menampilkan polygon enam sisi dan sprite dalam viewport bust/upper-body yang diukur dari referensi 390x844: polygon sekitar 80% lebar, bust sekitar 48-50% lebar, Wahyu di kiri, lawan bicara di kanan, serta seam bawah menempel tipis pada panel. Choice menggunakan presentasi/geometri dialog yang sama dan tetap menampilkan Wahyu di kiri;
@@ -472,17 +474,17 @@ Sudah tersedia di workspace saat panduan ini ditulis:
 - fullscreen Android memakai status bar hidden dan navigation bar hidden/overlay-swipe, dengan runtime guard saat aplikasi aktif kembali;
 - sebelum chapter ditampilkan, seluruh file gambar Chapter 1 masuk cache disk, set pembuka melewati decode native `Image.onLoad` secara berurutan, dan audio melewati preload; pergantian ekspresi mempertahankan portrait lama hanya untuk karakter yang sama sampai source baru `onLoad`, sedangkan pergantian identitas langsung melepas pembicara lama dan mengandalkan warmup/gate portrait tujuan;
 - audio runtime memakai `expo-audio` dan efek ketik orisinal `typing_tick.wav`; Home serta daftar chapter memakai BGM menu `active/menu_sky_before_homeroom_v1.mp3` (`Sky Before Homeroom`, 52 bar/2:10, 96 BPM, tanpa piano/pluck), sedangkan Story serta Ending memakai `active/school_day_full_band_v3.mp3` (`Open Sky Rush`, 68 bar/2:11, 124 BPM); perpindahan memakai fade-to-silence lalu fade-in tanpa loop bertumpuk, dan lifecycle aplikasi pause/resume track sesuai konteks terakhir;
-- aktor non-pembicara disembunyikan pada dialogue; seluruh lima choice Chapter 1 menampilkan Wahyu di kiri dan tidak mewarisi pembicara terakhir; narasi dan Game Over tidak menampilkan karakter reaksi;
-- pilihan benar diproses reducer sebagai satu transaksi dan langsung masuk beat berikutnya tanpa success state/card; pilihan salah membuka fail overlay statis tanpa merender `feedback` maupun `reaction.text`;
-- fail overlay hanya menampilkan **MOMEN INI BERAKHIR**, **COBA LAGI**, dan **KEMBALI KE MENU**. Tidak ada fase “Gagal Bro”, alasan gagal, reaction portrait/copy, timeout, countdown, atau retry otomatis. **COBA LAGI** memanggil retry checkpoint, sedangkan **KEMBALI KE MENU** membuka daftar chapter. Checkpoint berubah hanya pada pergantian `BackgroundId`/lokasi, sehingga semua kegagalan Chapter 1 saat ini kembali ke entry kelas;
+- aktor non-pembicara disembunyikan pada dialogue; seluruh 21 choice Chapter 1 menampilkan Wahyu di kiri dan tidak mewarisi pembicara terakhir; narasi dan Game Over akhir tidak menampilkan karakter acak, sedangkan reaction beat menampilkan speaker visual aktif;
+- pilihan benar diproses reducer sebagai satu transaksi dan masuk ke node jawaban Wahyu tanpa success state/card; pilihan salah memainkan `reaction.beats` secara berurutan dengan typewriter dan ekspresi normal, lalu membuka fail overlay statis tanpa merender `feedback`/`alasan` mentah;
+- fail overlay akhir hanya menampilkan **MOMEN INI BERAKHIR**, **COBA LAGI**, dan **KEMBALI KE MENU**. Tidak ada fase “Gagal Bro”, alasan mentah, timeout, countdown, atau retry otomatis. **COBA LAGI** memanggil retry checkpoint, sedangkan **KEMBALI KE MENU** membuka daftar chapter. Checkpoint menggunakan `stage.locationId ?? backgroundId`, sehingga shot meja guru dan kelas utama tetap satu checkpoint, sementara kelas, kantin, koridor, dan keluar sekolah menjadi titik lokasi terpisah;
 - model data cerita di `src/story/types.ts`;
-- data Chapter 1 adegan 1–5 di `src/story/chapter1.ts`: 28 node, 5 choice-node, dan 17 opsi (5 benar + 12 gagal);
+- outline Chapter 1 matang di `planstories/chapter1.json`, adapter read-only di `src/story/chapter1Plan.ts`, dan compiler graph di `src/story/chapter1.ts`: 31 segmen, 343 node runtime, 21 choice-node, dan 73 opsi (21 benar + 52 gagal);
 - engine traversal/retry/restore di `src/story/engine.ts` dan validator graph di `src/story/validate.ts`;
-- validasi langsung graph menghasilkan 28/28 node terjangkau tanpa issue, dan smoke test story melewati 5 jawaban benar serta 12 alur gagal/retry hingga status completed.
-- setelah perubahan ukuran, registry ekspresi, dan lifecycle audio terbaru, `npm run typecheck` lulus dan `npm run validate:story` melaporkan 28/28 node reachable;
+- validasi langsung graph menghasilkan 343/343 node terjangkau tanpa issue; `npm run test:story-flow` melewati 21 jawaban benar, 52 alur gagal/retry, dan 464 reaction beat authored hingga status completed;
+- setelah compiler plan, perluasan graph, checkpoint semantik, dan state reaction terbaru, `npm run typecheck`, `npm run validate:story`, serta `npm run test:story-flow` lulus;
 - `npx expo-doctor` terbaru lulus 17/17 pemeriksaan setelah penambahan `expo-navigation-bar`;
 - `npm run test:save-restart` lulus dan memverifikasi reset chapter tidak menjadi reset profil global; warning UI dan invariant tetap berada di daftar chapter menjadi bagian QA interaksi;
-- smoke test browser headless terbaru mencakup landing hybrid, reset modal, thumbnail chapter, narasi, pilihan salah, Game Over manual, kembali ke menu, dan reset persisten pada viewport 390x844 serta 360x640. Kedua report mencatat `errors: []`, Game Over tetap diam setelah 3,5 detik, kedua tombol aksi terlihat, tidak ada copy legacy “Gagal Bro”, konfirmasi reset tetap berada di daftar chapter, dan CTA kembali menjadi **MULAI**. Tes landing DPR2 720x1600 serta tes dialog terpisah tetap memverifikasi kaki/sepatu di belakang CTA, Rehan/name-tab kanan, dan Wahyu/name-tab kiri;
+- smoke test browser headless sebelum perluasan cerita telah memverifikasi landing, reset modal, thumbnail, narasi, geometri dialog/choice, Game Over manual, dan viewport kecil. Setelah compiler Chapter 1 matang, locator serta smoke pilihan gagal harus diperbarui agar mengetuk seluruh reaction beat sebelum menunggu Game Over; hasil lama tidak boleh dianggap bukti QA untuk graph 343 node;
 - seluruh native shell sebelum rename kini hanya menjadi artefak historis. Branding menyeluruh **First Love** memakai slug `first-love`, package Android/iOS `com.ryudev.firstlove`, nama package npm `first-love`, dan key save `@first-love/save/v1`;
 - development APK arm64 First Love berhasil dibangun bersih di VPS dalam 7m38s dan tersimpan di `dist/android-dev/first-love-dev-arm64-v0.1.0.apk`. `aapt` memverifikasi package `com.ryudev.firstlove`, ZIP integrity bersih, ukuran 65.252.286 byte, dan SHA-256 `449187c50ee6e3dab2b0179cf7267472949d87c59abb5763822113e0a3febce1`; log lengkap ada di `dist/android-dev/vps-build-20260815-005437-first-love.log`;
 - `.gitignore` mengecualikan dependency, cache Expo/native, build/APK, export web, QA artifacts, temp, secret, IDE state, serta folder referensi; source, `planstories/`, dan seluruh aset runtime `assets/generated/` tetap dapat dipush;
@@ -490,7 +492,7 @@ Sudah tersedia di workspace saat panduan ini ditulis:
 - development client Android arm64 sebelumnya berhasil dibangun di VPS pada 13 Agustus 2026, tetapi hash/build itu kini hanya arsip historis dan bukan binary QA terbaru;
 - VPS build memakai SSH key-only dengan Node 22.23.2, OpenJDK 17, Android Platform/Build Tools 36, NDK 27.1.12297006, serta CMake 3.22.1; toolchain dipertahankan agar build berikutnya dapat memanfaatkan cache Gradle/SDK.
 
-Status varian ekspresi: konvensi runtime memakai nomor `_01`, `_02`, dan `_03`. Chapter 1 kini mempunyai variasi gesture nyata untuk `wahyu/neutral`, `wahyu/confused`, `rehan/friendly`, `rehan/curious`, `rehan/awkward`, `vera/cheerful`, `vera/teasing`, `vera/awkward`, `lala/neutral`, `lala/shy`, dan `lala/flustered`. Perbedaan tidak hanya pada mulut: ada arah pandang, kemiringan kepala, tangan menyapa, menyentuh dasi/pipi/dagu/tengkuk, gestur menggoda, dan postur canggung. Wajah, rambut, seragam, baseline, dan canvas tetap dikunci ke anchor masing-masing.
+Status varian ekspresi: konvensi runtime memakai nomor `_01`, `_02`, dan `_03`. Selain set awal, Chapter 1 matang menambah `wahyu/warm_01`, `rehan/sleepy_01`, `febri/cheerful_01`, `febri/teasing_01`, `febri/surprised_01`, `lala/annoyed_01`, `lala/warm_01`, `sera/friendly_01`, dan `sera/teasing_01`. Compiler memilih ekspresi secara deterministik berdasarkan subteks/cue dan merotasi varian acting yang tersedia; wajah, rambut, seragam, baseline, serta canvas tetap dikunci ke anchor masing-masing.
 
 ### Pekerjaan yang masih perlu diteruskan
 
@@ -498,13 +500,13 @@ Status varian ekspresi: konvensi runtime memakai nomor `_01`, `_02`, dan `_03`. 
 - ulangi QA native di perangkat fisik memakai development APK **First Love** terbaru dan Metro `--clear` untuk fullscreen sistem, preload cold-start, semua choice, fail/retry, kembali ke chapter, continue, dan ending; setelah build rename ini, build berikutnya hanya dibutuhkan bila ada perubahan native atau ketika membuat artefak preview/release mandiri;
 - tambahkan UI settings bila fitur itu dilanjutkan; schema sudah menyimpan `reduceMotion` dan `hapticsEnabled`, tetapi belum ada layar pengaturan dan haptics belum dipanggil;
 - tampilkan statistik `wrongAttempts` di UI bila nanti dibutuhkan; gameplay sudah menambah counter per ID pilihan gagal, tetapi belum menampilkannya;
-- tambah varian pendukung Febri/Sera hanya ketika mereka mulai berbicara atau tampil fokus; emosi utama cast yang terlihat di Chapter 1 sudah memiliki variasi acting;
+- tambah varian lanjutan hanya ketika frekuensi beat menunjukkan sprite tertentu terlalu berulang; Febri dan Sera kini sudah mempunyai varian fokus dasar untuk Chapter 1 matang;
 - ulangi QA side-by-side ketika menambah/mengganti sprite untuk mendeteksi face drift, warna seragam, transparansi, crop bust/upper-body, dan perubahan anchor pada ukuran layar berbeda;
 - tambah background/ilustrasi hanya ketika dibutuhkan scene;
 - verifikasi reference folders benar-benar dikecualikan dari source upload dan artefak release;
 - uji Android/perangkat fisik pada beberapa skala font, khususnya status/navigation bar OEM, retry, dan resume;
 - sebelum release berikutnya, ambil screenshot dari APK baru untuk membandingkan geometri polygon/bust/dialog/choice terbaru side-by-side dengan referensi, lalu ulangi `expo-doctor` dan build Android dari snapshot final;
-- lanjutkan cerita setelah adegan 5 hanya setelah penulis memberi materi berikutnya;
+- lanjutkan cerita melewati akhir 31 segmen plan hanya setelah penulis memberi materi berikutnya;
 - dengarkan serta verifikasi loop menu dan gameplay di perangkat nyata, termasuk transisi Home/Chapter ↔ Story/Ending, mute, dan background/resume; jika aransemen direvisi, render keseluruhan form melalui script generator masing-masing, bukan memperpanjang potongan pendek;
 
 Saat pekerjaan di atas berubah, perbarui status dengan bukti yang nyata. Jangan menandai fitur selesai hanya karena folder, type, atau placeholder sudah ada.

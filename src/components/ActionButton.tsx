@@ -11,6 +11,7 @@ interface ActionButtonProps {
   variant?: "primary" | "secondary" | "ghost" | "choice";
   disabled?: boolean;
   accessibilityHint?: string;
+  compact?: boolean;
 }
 
 export function ActionButton({
@@ -20,6 +21,7 @@ export function ActionButton({
   variant = "primary",
   disabled = false,
   accessibilityHint,
+  compact = false,
 }: ActionButtonProps) {
   const gradient =
     variant === "primary"
@@ -41,6 +43,7 @@ export function ActionButton({
       style={({ pressed }) => [
         styles.base,
         styles[variant],
+        compact && variant === "choice" && styles.choiceCompact,
         pressed && !disabled && styles.pressed,
         disabled && styles.disabled,
       ]}
@@ -59,6 +62,7 @@ export function ActionButton({
         style={[
           styles.label,
           variant === "choice" && styles.choiceLabel,
+          compact && variant === "choice" && styles.choiceLabelCompact,
           variant === "ghost" && styles.ghostLabel,
         ]}
       >
@@ -69,7 +73,12 @@ export function ActionButton({
           <Text style={styles.chevron}>{">"}</Text>
         </View>
       ) : null}
-      {variant === "choice" ? <View pointerEvents="none" style={styles.choiceEndCap} /> : null}
+      {variant === "choice" ? (
+        <View
+          pointerEvents="none"
+          style={[styles.choiceEndCap, compact && styles.choiceEndCapCompact]}
+        />
+      ) : null}
     </Pressable>
   );
 }
@@ -121,6 +130,13 @@ const styles = StyleSheet.create({
     shadowOpacity: 0.22,
     elevation: 4,
   },
+  choiceCompact: {
+    minHeight: 42,
+    paddingLeft: 30,
+    paddingRight: 30,
+    borderWidth: 3,
+    borderBottomWidth: 4,
+  },
   label: {
     zIndex: 2,
     color: colors.white,
@@ -146,6 +162,10 @@ const styles = StyleSheet.create({
     lineHeight: 19,
     textAlign: "center",
     textTransform: "none",
+  },
+  choiceLabelCompact: {
+    fontSize: 13,
+    lineHeight: 16,
   },
   icon: { zIndex: 2, marginRight: 10 },
   highlight: {
@@ -187,6 +207,9 @@ const styles = StyleSheet.create({
     backgroundColor: "#FFE48B",
     borderWidth: 1,
     borderColor: "#FFF4C1",
+  },
+  choiceEndCapCompact: {
+    height: 25,
   },
   pressed: {
     transform: [{ translateY: 2 }, { scale: 0.99 }],

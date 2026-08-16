@@ -34,7 +34,7 @@ export const DEFAULT_PROGRESS: Readonly<
   >
 > = Object.freeze({
   currentChapter: "chapter_1",
-  currentNode: "c1_s1_narration",
+  currentNode: "p01_scene_1_b01",
   checkpoint: null,
   completedChapters: Object.freeze([]) as unknown as string[],
   wrongAttempts: Object.freeze({}),

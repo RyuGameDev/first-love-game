@@ -18,6 +18,9 @@ export type StoryValidationCode =
   | 'multiple_correct_choices'
   | 'missing_fail_choice'
   | 'blank_feedback'
+  | 'empty_reaction_beats'
+  | 'missing_dialogue_speaker_actor'
+  | 'missing_reaction_speaker_actor'
   | 'unknown_actor'
   | 'duplicate_actor'
   | 'invalid_expression_variant'
@@ -210,6 +213,18 @@ export function validateStoryChapter<NodeId extends string>(
           message: `Node tujuan "${node.next}" tidak ditemukan.`,
         });
       }
+      if (
+        node.kind === 'dialogue'
+        && hasOwn(chapter.cast, node.speakerId)
+        && !node.stage.actors.some((actor) => actor.characterId === node.speakerId)
+      ) {
+        issues.push({
+          severity: 'error',
+          code: 'missing_dialogue_speaker_actor',
+          path: `${nodePath}.stage.actors`,
+          message: `Stage dialog wajib memuat pembicara visual "${node.speakerId}".`,
+        });
+      }
     } else if (node.kind === 'choice') {
       if (!isNonBlank(node.prompt)) {
         issues.push({
@@ -252,6 +267,45 @@ export function validateStoryChapter<NodeId extends string>(
           });
         }
         validateStage(chapter, choice.reaction.stage, `${choicePath}.reaction.stage`, issues);
+
+        if (choice.reaction.beats !== undefined) {
+          if (choice.reaction.beats.length === 0) {
+            issues.push({
+              severity: 'error',
+              code: 'empty_reaction_beats',
+              path: `${choicePath}.reaction.beats`,
+              message: 'Urutan reaksi tidak boleh kosong; hapus beats untuk memakai reaksi legacy.',
+            });
+          }
+
+          choice.reaction.beats.forEach((beat, beatIndex) => {
+            const beatPath = `${choicePath}.reaction.beats[${beatIndex}]`;
+            if (!isNonBlank(beat.text)) {
+              issues.push({
+                severity: 'error',
+                code: 'blank_text',
+                path: `${beatPath}.text`,
+                message: 'Teks beat reaksi tidak boleh kosong.',
+              });
+            }
+            validateStage(chapter, beat.stage, `${beatPath}.stage`, issues);
+
+            if (beat.kind === 'dialogue') {
+              // A chapter may also define nonvisual speakers (teacher, crowd,
+              // vendor). Only visual cast members are required on the stage.
+              if (hasOwn(chapter.cast, beat.speakerId) && !beat.stage.actors.some(
+                (actor) => actor.characterId === beat.speakerId,
+              )) {
+                issues.push({
+                  severity: 'error',
+                  code: 'missing_reaction_speaker_actor',
+                  path: `${beatPath}.stage.actors`,
+                  message: `Stage beat dialog wajib memuat pembicara "${beat.speakerId}".`,
+                });
+              }
+            }
+          });
+        }
 
         if (choice.outcome === 'correct') {
           correctChoiceCount += 1;

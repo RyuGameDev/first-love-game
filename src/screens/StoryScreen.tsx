@@ -7,8 +7,14 @@ import { ChoiceResultCard } from "../components/ChoiceResultCard";
 import { DialoguePanel } from "../components/DialoguePanel";
 import { LivingBackground } from "../components/LivingBackground";
 import { TopBar } from "../components/TopBar";
-import { getCurrentNode, getPresentedProgress, getPresentedStage } from "../story/engine";
-import type { StoryState } from "../story/types";
+import {
+  getCurrentNode,
+  getFailureReactionBeat,
+  getPresentedProgress,
+  getPresentedStage,
+  isFailureReactionComplete,
+} from "../story/engine";
+import type { DialogueNode, NarrationNode, StoryState } from "../story/types";
 
 interface StoryScreenProps {
   state: StoryState;
@@ -39,17 +45,41 @@ export function StoryScreen({
   const stage = getPresentedStage(state);
   const progress = getPresentedProgress(state);
   const chapterProgress = ((progress.sceneIndex - 1) + progress.beatIndex / progress.beatCount) / progress.sceneCount;
-  const speakerSide = node.kind === "dialogue" && node.speakerId === "wahyu"
+  const failureBeat = getFailureReactionBeat(state);
+  const failureTextNode: DialogueNode | NarrationNode | undefined =
+    state.phase === "choice_result" && failureBeat
+      ? failureBeat.kind === "dialogue"
+        ? {
+            id: `${state.choiceNodeId}:failure:${state.reactionBeatIndex}`,
+            kind: "dialogue",
+            speakerId: failureBeat.speakerId,
+            text: failureBeat.text,
+            stage: failureBeat.stage,
+            progress,
+            next: state.choiceNodeId,
+          }
+        : {
+            id: `${state.choiceNodeId}:failure:${state.reactionBeatIndex}`,
+            kind: "narration",
+            text: failureBeat.text,
+            stage: failureBeat.stage,
+            progress,
+            next: state.choiceNodeId,
+          }
+      : undefined;
+  const activeTextNode = state.phase === "reading"
+    && (node.kind === "narration" || node.kind === "dialogue")
+      ? node
+      : failureTextNode;
+  const speakerSide = activeTextNode?.kind === "dialogue" && activeTextNode.speakerId === "wahyu"
     ? "left" as const
     : "right" as const;
-  const visibleActors = state.phase === "choice_result"
-    ? []
-    : node.kind === "dialogue"
+  const visibleActors = activeTextNode?.kind === "dialogue"
       ? stage.actors
-          .filter((actor) => actor.characterId === node.speakerId)
+          .filter((actor) => actor.characterId === activeTextNode.speakerId)
           .slice(0, 1)
           .map((actor) => ({ ...actor, position: speakerSide }))
-      : node.kind === "choice"
+      : state.phase === "reading" && node.kind === "choice"
         ? [
             {
               ...(stage.actors.find((actor) => actor.characterId === "wahyu") ?? {
@@ -61,6 +91,7 @@ export function StoryScreen({
             },
           ]
         : [];
+  const failureReactionComplete = isFailureReactionComplete(state);
   const needsPortrait = visibleActors.length > 0;
   // Decode readiness belongs to the visual portrait, not to the dialogue
   // node. Keeping the key stable when consecutive beats reuse the same actor
@@ -98,9 +129,9 @@ export function StoryScreen({
     };
   }, [needsPortrait, portraitKey]);
   const handleScreenTap = useCallback(() => {
-    if (state.phase !== "reading" || (node.kind !== "narration" && node.kind !== "dialogue")) return;
+    if (!activeTextNode) return;
     setTapSignal((signal) => signal + 1);
-  }, [node.kind, state.phase]);
+  }, [activeTextNode]);
 
   return (
     <View style={styles.container}>
@@ -122,7 +153,7 @@ export function StoryScreen({
         onReadyChange={handlePortraitReady}
         onLoadFailure={() => undefined}
       />
-      {state.phase === "reading" && portraitGateOpen && (node.kind === "narration" || node.kind === "dialogue") ? (
+      {portraitGateOpen && activeTextNode ? (
         <Pressable
           accessibilityRole="button"
           accessibilityLabel="Lanjutkan teks"
@@ -130,18 +161,16 @@ export function StoryScreen({
           style={styles.storyTapLayer}
         />
       ) : null}
-      {state.phase === "reading" ? (
-        <TopBar sceneLabel={progress.sceneLabel} progress={chapterProgress} onMenu={onMenu} />
-      ) : null}
+      <TopBar sceneLabel={progress.sceneLabel} progress={chapterProgress} onMenu={onMenu} />
       <View
         style={[
           styles.bottomArea,
           state.phase === "reading" && node.kind === "choice" ? styles.choiceArea : null,
         ]}
       >
-        {state.phase === "reading" && portraitGateOpen && (node.kind === "narration" || node.kind === "dialogue") ? (
+        {portraitGateOpen && activeTextNode ? (
           <DialoguePanel
-            node={node}
+            node={activeTextNode}
             onAdvance={onAdvance}
             speakerSide={speakerSide}
             tapSignal={tapSignal}
@@ -153,7 +182,7 @@ export function StoryScreen({
           <ChoicePanel node={node} onChoose={onChoose} />
         ) : null}
       </View>
-      {state.phase === "choice_result" && state.outcome === "fail" ? (
+      {state.phase === "choice_result" && state.outcome === "fail" && failureReactionComplete ? (
         <ChoiceResultCard onRetry={onRetry} onMenu={onMenu} />
       ) : null}
     </View>

@@ -76,6 +76,7 @@ const emotionBackplateColors: Readonly<Record<string, string>> = {
   teasing: "#D3448B",
   awkward: "#687F9F",
   confused: "#687F9F",
+  sleepy: "#526A8C",
   sad: "#526A8C",
   lonely: "#526A8C",
   angry: "#C43D4D",

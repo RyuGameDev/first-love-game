@@ -12,7 +12,7 @@
   "adegan": [
     {
       "id": 1,
-      "narasi": "Kamu adalah seorang siswa SMA yang baru saja kembali ke sekolah setelah hampir 2 tahun menjalani pembelajaran dari rumah karena pandemi COVID-19. Hari ini menjadi hari pertamamu kembali merasakan suasana sekolah secara langsung. Saat memasuki kelas baru, kamu merasa sedikit gugup karena belum mengenal siapa pun. Kamu kemudian memilih duduk di bangku nomor 2 dari belakang, di barisan tengah sebelah kanan kelas. Beberapa saat kemudian, seorang anak laki-laki datang menghampiri bangkumu.",
+      "narasi": "Kamu adalah seorang murid baru kelas 10 SMA yang baru saja kembali ke sekolah setelah hampir 2 tahun menjalani pembelajaran dari rumah karena pandemi COVID-19. Hari ini menjadi hari pertamamu kembali merasakan suasana sekolah secara langsung. Saat memasuki kelas baru, kamu merasa sedikit gugup karena belum mengenal siapa pun. Kamu kemudian memilih duduk di bangku nomor 2 dari belakang, di barisan tengah sebelah kanan kelas. Beberapa saat kemudian, seorang anak laki-laki datang menghampiri bangkumu.",
       "dialog": "Rehan: 'Eh, bangku di sebelahmu kosong nih, boleh duduk sini?'",
       "penjelasan": "",
       "backgroundAndScene": "Background di ruang kelas memperlihatkan bangku dari sudut pandang bangku nomor 2 dari belakang, baris tengah sebelah kanan ruang kelas. Untuk animasi awal sebelum narasi pertama muncul, kamera menampilkan bagian meja guru dan suasana kelas terlebih dahulu, kemudian perlahan bergeser menuju point of view tempat Wahyu duduk. Setelah itu narasi pertama mulai muncul.",
@@ -24,12 +24,14 @@
         {
           "text": "2. Balas sinis: 'Lu siapa sih?'",
           "benar": false,
-          "alasan": "Kamu jadi memberi kesan sombong."
+          "alasan": "Kamu jadi memberi kesan sombong.",
+          "nextDialogBeforeGameOver": "Rehan: 'Waduh... santai, aku cuma nanya bangkunya kosong apa enggak.'\n\nKamu: 'Ya emang kosong.'\n\nRehan: 'Oh, yaudah. Berarti aku duduk sini aja ya?'\n\nKamu: 'Terserah.'\n\nRehan: '**menarik kursi dan sempat duduk, lalu beberapa detik kemudian kembali berdiri**'\n\nRehan: 'Kayaknya aku cari tempat lain aja deh. Takut ganggu kamu.'\n\nKamu: 'Oh... yaudah.'"
         },
         {
           "text": "3. Gue pengen duduk sendiri",
           "benar": false,
-          "alasan": "Rehan merasa kamu tidak ingin diganggu dan suasana jadi canggung."
+          "alasan": "Rehan merasa kamu tidak ingin diganggu dan suasana jadi canggung.",
+          "nextDialogBeforeGameOver": "Rehan: 'Oh, iya santai. Aku ngerti kok.'\n\nKamu: 'Sip.'\n\nRehan: 'Kirain tadi bangku ini emang bebas.'\n\nKamu: 'Iya bebas, cuma aku lagi pengen sendiri aja.'\n\nRehan: 'Oke, gak masalah.'\n\nRehan: '**tersenyum kecil sambil mengangkat tasnya lagi**'\n\nRehan: 'Aku cari bangku lain ya. Semoga betah di kelas barunya.'\n\nKamu: 'Iya.'"
         }
       ]
     },
@@ -47,12 +49,14 @@
         {
           "text": "2. Langsung cuek dan pasang headset.",
           "benar": false,
-          "alasan": "Kamu dianggap sombong."
+          "alasan": "Kamu dianggap sombong.",
+          "nextDialogBeforeGameOver": "Rehan: 'Oh... lagi dengerin lagu ya?'\n\nKamu: '**tetap memasang headset tanpa menjawab**'\n\nRehan: 'Oke deh, santai.'\n\nRehan: '**masih duduk di sebelahmu sambil melihat sekitar kelas**'\n\nRehan: 'Kayaknya nanti aja deh kenalannya.'\n\nRehan: '**tersenyum tipis lalu memilih tidak membuka percakapan lagi**'"
         },
         {
           "text": "3. Balas ketus: 'Biarin aja napa gw suka sendiri.'",
           "benar": false,
-          "alasan": "Rehan jadi merasa kamu tidak nyaman diajak ngobrol."
+          "alasan": "Rehan jadi merasa kamu tidak nyaman diajak ngobrol.",
+          "nextDialogBeforeGameOver": "Rehan: 'Wkwk iya, iya. Santai banget.'\n\nKamu: 'Ya emang.'\n\nRehan: 'Gak apa-apa kok, aku juga kadang males ngobrol.'\n\nKamu: 'Nah.'\n\nRehan: '**tertawa kecil seolah tidak mempermasalahkan jawabanmu**'\n\nRehan: 'Tapi kayaknya aku pindah aja deh. Biar kamu enak sendiri.'\n\nKamu: 'Oh.'"
         }
       ]
     },
@@ -70,12 +74,14 @@
         {
           "text": "2. 'Ahh gpp deh, aku bisa kenalan sendiri kok'",
           "benar": false,
-          "alasan": "Jawabanmu terdengar seperti menolak niat baik Rehan."
+          "alasan": "Jawabanmu terdengar seperti menolak niat baik Rehan.",
+          "nextDialogBeforeGameOver": "Rehan: 'Oh, bisa juga sih. Malah bagus kalau berani kenalan sendiri.'\n\nKamu: 'Nah iya.'\n\nRehan: 'Sip, berarti aman.'\n\nRehan: 'Kalau gitu aku gak usah ikut campur ya. Takutnya malah ganggu.'\n\nKamu: 'Eh... iya.'"
         },
         {
           "text": "3. 'Iya makasih ya Rehan, tapi aku males kenalan sama orang baru'",
           "benar": false,
-          "alasan": "Rehan jadi sedikit bingung karena kamu terlihat menutup diri."
+          "alasan": "Rehan jadi sedikit bingung karena kamu terlihat menutup diri.",
+          "nextDialogBeforeGameOver": "Rehan: 'Wkwk jujur banget.'\n\nKamu: 'Ya gimana, emang males aja.'\n\nRehan: 'Aku dulu juga gitu sih pas awal masuk SMP.'\n\nKamu: 'Nah kan.'\n\nRehan: 'Cuma kalau kamu emang gak mau kenalan, yaudah. Aku gak bakal maksa atau ngenalin kamu ke mereka.'\n\nKamu: 'Oh...'"
         }
       ]
     },
@@ -109,17 +115,20 @@
         {
           "text": "1. 'Yang namanya Lala cantik juga ya'",
           "benar": false,
-          "alasan": "Kamu terlalu terang-terangan padahal baru saja kenal. Lala menjadi salah tingkah dan sedikit tidak nyaman."
+          "alasan": "Kamu terlalu terang-terangan padahal baru saja kenal. Lala menjadi salah tingkah dan sedikit tidak nyaman.",
+          "nextDialogBeforeGameOver": "Kamu: 'Yang namanya Lala cantik juga ya.'\n\nLala: 'Hah?!'\n\nVera: 'Waduhhh, baru kenal langsung dipuji nih.'\n\nFebri: 'Wkwk gas terus.'\n\nLala: 'Apaan sih kalian...'\n\nLala: '**tersenyum malu**'\n\nKamu: 'Aku cuma bilang aja kok.'\n\nLala: 'I-iya... makasih.'\n\nLala: '**menggeser duduknya sedikit menjauh dan tidak berani menatapmu lagi**'\n\nVera: 'Kayaknya terlalu ngebut deh, Yu.'"
         },
         {
           "text": "2. 'Okee bakal gw hafalin.'",
           "benar": false,
-          "alasan": "Cara bicaramu terdengar terlalu kaku sehingga suasana jadi sedikit aneh."
+          "alasan": "Cara bicaramu terdengar terlalu kaku sehingga suasana jadi sedikit aneh.",
+          "nextDialogBeforeGameOver": "Kamu: 'Okee bakal gw hafalin.'\n\nVera: 'Hahaha, boleh juga. Jangan sampai besok lupa nama kita.'\n\nFebri: 'Kalau lupa kena denda.'\n\nKamu: 'Siap.'\n\nSera: 'Tapi kenapa ngomongnya kayak lagi ngafalin daftar absen ya?'\n\nVera: 'Nah iya, jadi kaku banget.'\n\nKamu: 'Oh...'"
         },
         {
           "text": "3. 'Oh gapeduli sih sebenernya.'",
           "benar": false,
-          "alasan": "Jawabanmu membuat mereka merasa tidak dihargai."
+          "alasan": "Jawabanmu membuat mereka merasa tidak dihargai.",
+          "nextDialogBeforeGameOver": "Kamu: 'Oh gapeduli sih sebenernya.'\n\nVera: 'Hah? Wkwk serius amat.'\n\nKamu: 'Bercanda.'\n\nFebri: 'Kirain beneran.'\n\nLala: '...'\n\nSera: 'Tapi ya... agak nyelekit juga sih.'\n\nVera: 'Iya. Kita kan cuma mau kenalan.'"
         },
         {
           "text": "4. 'Kalian udah saling kenal ya?'",
@@ -137,7 +146,7 @@
         null
       ]
     },
-{
+    {
       "id": 8,
       "narasi": "Obrolan mereka berlanjut santai. Di tengah percakapan, kamu beberapa kali merasa seseorang memperhatikanmu. Awalnya kamu mengabaikannya, tetapi ketika menoleh sedikit, kamu menyadari kalau Lala beberapa kali melihat ke arahmu. Setiap kali hampir ketahuan, pandangannya langsung berpindah ke tempat lain. Vera yang duduk di depanmu rupanya juga mulai menyadari hal tersebut.",
       "dialog": "Vera: 'Eh...'\n\nFebri: 'Kenapa?'\n\nVera tidak langsung menjawab. Dia malah melihat ke arah Lala lalu kembali melihatmu.\n\nVera: 'Lala, kenapa mandangin Wahyu terus dari tadi?'\n\nLala: 'Hah?! Siapa yang mandangin?'\n\nSera: 'Hmm...'\n\nLala: 'Apaan sih, enggak tau.'",
@@ -151,17 +160,20 @@
         {
           "text": "2. 'Kenapa lihat-lihat? Ada utang kah?'",
           "benar": false,
-          "alasan": "Ucapanmu membuat suasana yang tadinya santai menjadi sedikit canggung."
+          "alasan": "Ucapanmu membuat suasana yang tadinya santai menjadi sedikit canggung.",
+          "nextDialogBeforeGameOver": "Kamu: 'Kenapa lihat-lihat? Ada utang kah?'\n\nLala: 'Hah?! Enggak kali!'\n\nVera: '**tertawa**'\n\nVera: 'WKWK utang dari mana, baru kenal.'\n\nFebri: 'Bisa aja Wahyu.'\n\nLala: 'Hehe... iya lucu.'\n\nLala: '**berhenti tersenyum lalu memalingkan wajah**'\n\nLala: 'Tapi gak usah ngomong kayak gitu juga kali.'\n\nVera: 'Nah, tuh. Kayaknya Lala gak suka.'"
         },
         {
           "text": "3. '(Diam saja)'",
           "benar": false,
-          "alasan": "Kamu memilih tidak merespons sehingga momen tersebut berlalu begitu saja."
+          "alasan": "Kamu memilih tidak merespons sehingga momen tersebut berlalu begitu saja.",
+          "nextDialogBeforeGameOver": "Kamu: '......'\n\nVera: 'Wah, cool banget nih orang.'\n\nFebri: 'Mungkin malu kali.'\n\nLala: 'Udah Ver, gak usah dibahas.''"
         },
         {
           "text": "4. 'Ada apa Lala?'",
           "benar": false,
-          "alasan": "Lala jadi malu karena merasa ketahuan sedang memperhatikanmu."
+          "alasan": "Lala jadi malu karena merasa ketahuan sedang memperhatikanmu.",
+          "nextDialogBeforeGameOver": "Kamu: 'Ada apa Lala?'\n\nLala: 'Hah?! G-gak ada apa-apa kok!'\n\nVera: 'Tuh kan La, ketahuan.'\n\nLala: 'Ish Vera!'\n\nKamu: 'Aku cuma nanya.'\n\nLala: 'Iya... gak apa-apa.'\n\nLala menunduk dan berhenti ikut percakapan: '.....'"
         }
       ]
     },
@@ -175,7 +187,8 @@
         {
           "text": "1. (Pasang muka bingung)",
           "benar": false,
-          "alasan": "Ekspresi bingungmu malah membuat Lala semakin malu karena merasa kamu mempertanyakan tingkahnya."
+          "alasan": "Ekspresi bingungmu malah membuat Lala semakin malu karena merasa kamu mempertanyakan tingkahnya.",
+          "nextDialogBeforeGameOver": "Kamu muka bingung: 'eum..'\n\nVera: 'Nah kan, Wahyunya malah bingung.'\n\nFebri: 'Wkwk ekspresinya lucu.'\n\nKamu: 'Aku harus gimana emangnya?'\n\nVera: 'Gak harus gimana-gimana sih.'\n\nLala: 'Udah dong Ver...'\n\nLala menunduk dan memilih diam: 'hmm..'"
         },
         {
           "text": "2. Diam saja lalu buka buku",
@@ -184,7 +197,8 @@
         {
           "text": "3. 'Lala, kamu suka aku yaa?'",
           "benar": false,
-          "alasan": "Kamu terlalu cepat menanyakan hal tersebut sehingga Lala semakin salah tingkah."
+          "alasan": "Kamu terlalu cepat menanyakan hal tersebut sehingga Lala semakin salah tingkah.",
+          "nextDialogBeforeGameOver": "Kamu: 'Lala, kamu suka aku yaa?'\n\nLala: 'HAH?! Enggak lah!'\n\nVera: 'WADUH! Wahyu ternyata berani juga.'\n\nFebri: 'Baru hari pertama loh.'\n\nKamu: 'Kan cuma nanya.'\n\nLala: 'Iya... aku tahu.'\n\nLala: '**tertawa kecil karena gugup**'\n\nLala: 'Tapi serius deh, jangan nanya kayak gitu. Kita baru kenal.'\n\nLala menggigit bibir: 'hmmphh'"
         }
       ]
     },
@@ -197,6 +211,489 @@
       "pilihan": [
         null
       ]
-    }
+    },
+    [
+      {
+        "id": 11,
+        "narasi": "",
+        "dialog": "Rehan: 'Yu, ternyata kelas kita rame juga ya.'\n\nKamu: 'Iya, padahal tadi pas baru masuk aku kira bakal pada diem semua.'\n\nRehan: 'Hahaha, kalau udah ada Vera mah susah sepi kayaknya.'\n\nVera: 'Eh, ngomongin aku ya kalian?'\n\nRehan: 'Tuh kan, kupingnya tajem.'\n\nVera: 'Ya iyalah, ngomongnya juga cuma sejengkal dari belakangku.'\n\nFebri: 'Udah Ver, duduk sana. Baru juga kenal udah bikin satu kelas rame.'\n\nVera: 'Biar seru dong.'",
+        "penjelasan": "",
+        "backgroundAndScene": "",
+        "pilihan": [
+          {
+            "text": "1. 'Iya sih, untung ada kalian jadi gak terlalu canggung.'",
+            "benar": true
+          },
+          {
+            "text": "2. 'Sebenernya aku lebih suka kelas sepi sih.'",
+            "benar": false,
+            "alasan": "Vera merasa keramaiannya malah mengganggumu dan suasana menjadi sedikit canggung.",
+            "nextDialogBeforeGameOver": "Kamu: 'Sebenernya aku lebih suka kelas sepi sih.'\n\nVera: 'Ohh, anaknya tipe kalem ternyata.'\n\nSera: 'Gak salah juga sih, kelas berisik emang bikin pusing.'\n\nKamu: 'Nah itu.'\n\nVera sedikit tersenyum: 'Tenang aja, nanti kita kecilin volume.'\n\nFebri: 'Yaudah Ver, jangan ganggu Wahyu terus.'\n\nVera: 'Iya deh.'"
+          },
+          {
+            "text": "3. 'Rehan yang paling berisik sebenernya.'",
+            "benar": false,
+            "alasan": "Rehan langsung membela diri dan obrolan malah berubah jadi saling menyalahkan.",
+            "nextDialogBeforeGameOver": "Kamu: 'Rehan yang paling berisik sebenernya.'\n\nRehan: 'LAH kok jadi aku?!'\n\nVera: 'Wkwk setuju sih.'\n\nRehan: 'Fitnah ini.'\n\nKamu: 'Bercanda doang.'\n\nRehan: 'Santai, aku juga bercanda.'\n\nVera: 'Tapi jangan lempar aku ke Rehan ya, tadi kamu sendiri juga bilang kelas rame gara-gara aku.'\n\nRehan: 'Nah tuh, sekarang malah jadi saling nyalahin.'"
+          }
+        ]
+      },
+      {
+        "id": 12,
+        "narasi": "",
+        "dialog": "Kamu: 'Iya sih, untung ada kalian jadi gak terlalu canggung.'\n\nVera: 'Nah gitu dong, berarti kehadiran kita berguna ya.'\n\nFebri: 'Jangan gede kepala dulu, Ver.'\n\nSera: 'Baru dipuji dikit udah seneng banget.'\n\nVera: 'Biarin.'\n\nLala yang sejak tadi lebih banyak diam hanya tersenyum kecil mendengar percakapan kalian.\n\nRehan: 'Tuh, Wahyu baru sehari aja udah langsung punya banyak kenalan.'\n\nKamu: 'Karena kamu juga sih tadi duluan ngajak kenalan.'\n\nRehan: 'Nah, berarti jasa gue jangan dilupakan.'",
+        "penjelasan": "",
+        "backgroundAndScene": "",
+        "pilihan": [
+          {
+            "text": "1. 'Siap mas Rehan, nanti kutraktir es teh.'",
+            "benar": true
+          },
+          {
+            "text": "2. 'Jasa apaan, baru kenalan doang.'",
+            "benar": false,
+            "alasan": "Walaupun mungkin bercanda, jawabanmu terdengar cukup ketus dan Rehan sedikit heran.",
+            "nextDialogBeforeGameOver": "Kamu: 'Jasa apaan, baru kenalan doang.'\n\nRehan: 'Wkwk iya juga sih.'\n\nKamu: 'Nah.'\n\nRehan: 'Berarti belum bisa nagih es teh dong.'\n\nKamu: 'Belum.'\n\nRehan: 'Tapi serius, aku tadi cuma bercanda kok.'\n\nKamu: 'Iya.'\n\nRehan: 'Kirain kamu kesel beneran. Nada ngomongmu serem juga.'"
+          },
+          {
+            "text": "3. 'Iya iya, bawel banget sih.'",
+            "benar": false,
+            "alasan": "Rehan tertawa canggung karena kamu terdengar mulai kesal padahal dia hanya bercanda.",
+            "nextDialogBeforeGameOver": "Kamu: 'Iya iya, bawel banget sih.'\n\nRehan: 'Wkwk iya nih, bawel.'\n\nVera: 'Nah sadar diri dia.'\n\nRehan: 'Kalian jahat banget.'\n\nRehan: '**menoleh lagi kepadamu**'\n\nRehan: 'Tapi kamu beneran kesel apa bercanda, Yu?'\n\nKamu: 'Bercanda.'\n\nRehan: 'Oh... kukira serius.'"
+          },
+          {
+            "text": "4. 'Emang kamu mau dibayar berapa?'",
+            "benar": false,
+            "alasan": "Candaanmu malah membuat obrolan menjadi aneh karena Rehan sebenarnya tidak serius meminta imbalan.",
+            "nextDialogBeforeGameOver": "Kamu: 'Emang kamu mau dibayar berapa?'\n\nRehan: 'Hmm... seratus ribu.'\n\nKamu: 'Mahal banget.'\n\nFebri: 'Wkwk jasa pertemanan premium.'\n\nVera: 'Bisa dicicil gak?'\n\nRehan: 'Eh tapi serius, aku gak minta bayaran beneran ya.'\n\nKamu: 'Iya tahu.'\n\nRehan: 'Soalnya tadi ekspresimu serius banget, aku jadi gak yakin.'"
+          }
+        ]
+      },
+      {
+        "id": 13,
+        "narasi": "Tak lama kemudian seorang guru masuk ke dalam kelas. Percakapan di antara kalian berhenti dan semua murid mulai kembali memperhatikan bagian depan. Hari pertama belum dipenuhi pelajaran berat. Guru lebih banyak melakukan perkenalan, mengecek data siswa, serta menjelaskan beberapa aturan sekolah. Tanpa terasa beberapa jam pertama berlalu hingga akhirnya bel istirahat berbunyi.",
+        "dialog": "Kamu: 'Siap mas Rehan, nanti kutraktir es teh.'\n\nRehan: 'Nah gitu dong, aku catet nih.'\n\nBeberapa waktu kemudian bel istirahat berbunyi.\n\nRehan: 'Akhirnya istirahat juga.'\n\nKamu: 'Laper?'\n\nRehan: 'Banget. Kan tadi udah bilang aku lupa bawa bekal.'\n\nKamu: 'Oh iya juga.'\n\nRehan: 'Kantin yuk?'\n\nKamu: 'Ayo.'",
+        "penjelasan": "",
+        "backgroundAndScene": "",
+        "pilihan": [
+          {
+            "text": "1. 'Ayo, sekalian aku juga mau beli minum.'",
+            "benar": true
+          },
+          {
+            "text": "2. 'Tunggu bentar, kayaknya aku mau di kelas aja.'",
+            "benar": false,
+            "alasan": "Rehan bingung karena sebelumnya kalian sudah berencana pergi ke kantin bersama.",
+            "nextDialogBeforeGameOver": "Kamu: 'Tunggu bentar, kayaknya aku mau di kelas aja.'\n\nRehan: 'Oh, berubah pikiran?'\n\nKamu: 'Kayaknya iya.'\n\nRehan: 'Santai, gak masalah. Aku bisa ke kantin sendiri.'\n\nKamu: 'Oke.'\n\nRehan: '**tersenyum sambil berdiri dari kursinya**'\n\nRehan: 'Padahal dari pagi aku kira kita jadi jajan bareng, tapi yaudah.'\n\nRehan: '**pergi sendiri menuju kantin**'"
+          },
+          {
+            "text": "3. 'Kamu duluan aja Han.'",
+            "benar": false,
+            "alasan": "Rehan sedikit kecewa karena dari pagi kalian sudah sepakat pergi bersama.",
+            "nextDialogBeforeGameOver": "Kamu: 'Kamu duluan aja Han.'\n\nRehan: 'Oh, mau nyusul nanti?'\n\nKamu: 'Mungkin.'\n\nRehan: 'Oke, aku tungguin di kantin kalau gitu.'\n\nKamu: 'Iya.''"
+          }
+        ]
+      },
+      {
+        "id": 14,
+        "narasi": "",
+        "dialog": "Kamu: 'Ayo, sekalian aku juga mau beli minum.'\n\nRehan: 'Nah gas.'\n\nRehan: 'Aku udah laper banget sumpah.'\n\nKamu: 'Makanya jangan lupa bawa bekal.'\n\nRehan: 'Namanya juga hari pertama, belum terbiasa.'\n\nKamu: 'bisa aja kamu.'\n\nRehan: 'Wkwk, yang penting cari makan dulu.'",
+        "penjelasan": "",
+        "backgroundAndScene": "",
+        "pilihan": [
+          {
+            "text": "1. 'Yang penting jangan ngajak pinjem duit.'",
+            "benar": true
+          },
+          {
+            "text": "2. 'Aku balik kelas aja deh.'",
+            "benar": false,
+            "alasan": "Rehan heran karena kalian sudah setengah jalan menuju kantin.",
+            "nextDialogBeforeGameOver": "Kamu: 'Aku balik kelas aja deh.'\n\nRehan: 'Hah? Kenapa?'\n\nKamu: 'Gak kenapa-kenapa, pengen balik aja.'\n\nRehan: 'Wkwk random banget, tapi yaudah.'\n\nKamu: 'Kamu lanjut aja.'\n\nRehan: 'Oke, nanti ketemu di kelas.'\n\nRehan: '**melanjutkan perjalanan lalu menggeleng bingung saat kamu berbalik**'"
+          },
+          {
+            "text": "3. 'Laper terus sih hidupmu.'",
+            "benar": false,
+            "alasan": "Rehan merasa kamu mulai mengejeknya dan membalas dengan nada sedikit kesal.",
+            "nextDialogBeforeGameOver": "Kamu: 'Laper terus sih hidupmu.'\n\nRehan: 'Wkwk namanya juga manusia.'\n\nKamu: 'Alasan.'\n\nRehan: 'Nanti kalau aku beli banyak jangan minta.'\n\nKamu: 'Siapa juga yang minta.'\n\nRehan: 'Tapi serius ya, aku belum makan dari pagi. Jadi agak males kalau diledekin soal itu.'\n\nKamu: 'Oh.'\n\nRehan: '**berjalan sedikit lebih cepat darimu**'"
+          },
+          {
+            "text": "4. 'Makan mulu nanti gendut.'",
+            "benar": false,
+            "alasan": "Rehan langsung protes karena merasa diledek soal fisiknya.",
+            "nextDialogBeforeGameOver": "Kamu: 'Makan mulu nanti gendut.'\n\nRehan: 'Wkwk biarin, yang penting bahagia.'\n\nKamu: 'Nah tuh.'\n\nRehan: 'Besok aku makan dua porsi sekalian.'\n\nRehan: '**mulai memasang ekspresi kurang nyaman**'\n\nRehan: 'Tapi kalau baru kenal jangan sering bercanda soal fisik deh, Yu. Gak semua orang nyaman.'\n\nKamu: 'Oh... iya.'"
+          }
+        ]
+      },
+      {
+        "id": 15,
+        "narasi": "",
+        "dialog": "Kamu: 'Yang penting jangan ngajak pinjem duit.'\n\nRehan: 'Enak aja, duit masih ada kali.'\n\nKamu: 'Kirain lupa bekal sekalian lupa dompet.'\n\nRehan: 'Jangan doain.'",
+        "penjelasan": "checkpoint setelah dialog diatas",
+        "backgroundAndScene": "",
+        "pilihan": [
+          null
+        ]
+      },
+      {
+        "id": 15,
+        "narasi": "Sesampainya di kantin, kondisi kantin sangat ramai mengingat hari ini adalah hari pertama masuk sekolah, sedangkan Rehan langsung memperhatikan beberapa penjual makanan.",
+        "dialog": "Rehan: 'Yu, aku beli makanan dulu disana ya.'\n\nKamu: 'Iya sana.'\n\nRehan: 'Kamu gak beli?'\n\nKamu: 'Nanti. Aku mau lihat-lihat dulu mungkin aku beli makanan ringan aja.'\n\nRehan: 'Oke, jangan ilang aja.'\n\nKamu: 'Emangnya anak kecil.'\n\nRehan: 'Haha rame banget soalnya kantinnya'.",
+        "penjelasan": "",
+        "backgroundAndScene": "Area kantin sekolah cukup ramai ada bangku dan meja duduk panjang.",
+        "pilihan": [
+          {
+            "text": "1. Jalan melihat-lihat makanan dan mencari minuman.",
+            "benar": true
+          },
+          {
+            "text": "2. Tetap berdiri di belakang Rehan.",
+            "benar": false,
+            "alasan": "Kamu akhirnya hanya menunggu Rehan dan tidak melihat-lihat kantin seperti yang sebelumnya kamu katakan.",
+            "nextDialogBeforeGameOver": "Kamu: '**tetap berdiri di belakang Rehan**'\n\nRehan: 'Loh, gak jadi lihat-lihat?'\n\nKamu: 'Gak jadi.'\n\nRehan: 'Yaudah, temenin aku antre aja.'\n\nKamu: 'Boleh.'\n\nRehan: 'Eh tapi kalau kamu di sini terus, nanti gak kebagian waktu cari minum loh.'\n\nKamu: 'Iya juga.''"
+          }
+        ]
+      },
+      {
+        "id": 16,
+        "narasi": "Kamu berjalan melihat-lihat makanan dan mencari minuman. Di tengah ramainya kantin, kamu tanpa sengaja melihat seseorang yang terasa familiar berdiri beberapa langkah di depanmu. Ternyata Lala sedang sendirian menunggu pesanannya di salah satu penjual. Beberapa saat kemudian dia ikut menyadari keberadaanmu. Pandangan kalian kembali bertemu. Berbeda dengan kejadian di kelas tadi, kali ini tidak ada Vera ataupun teman-temannya yang bisa mencairkan suasana.",
+        "dialog": "Lala: 'Eh...'\n\nKamu: 'Oh, Lala.'\n\nLala: 'I-iya.'\n\n kamu: '(kok canggung gini yaa...)'.\n\nKamu: 'Sendirian?'\n\nLala: 'Enggak kok.'\n\nKamu melihat ke kanan dan kiri sebentar.\n\nKamu: 'Terus yang lain mana?'\n\nLala: 'Maksudku... mereka masih di kelas. Aku duluan ke sini.'\n\nKamu: 'Oh gitu..'\n\nLala: 'Kenapa memang?'\n\nKamu: 'Kenapa apanya?'\n\nLala: 'Ya... nggak kenapa-kenapa.'",
+        "penjelasan": "",
+        "backgroundAndScene": "",
+        "pilihan": [
+          {
+            "text": "1. 'Kamu beli apa?'",
+            "benar": true
+          },
+          {
+            "text": "2. 'Kok gugup banget ngomong sama aku?'",
+            "benar": false,
+            "alasan": "Lala langsung malu karena kamu terang-terangan menyadari kegugupannya.",
+            "nextDialogBeforeGameOver": "Kamu: 'Kok gugup banget ngomong sama aku?'\n\nLala: 'Hah?! Siapa yang gugup?!'\n\nKamu: 'Ya kamu.'\n\nLala: 'Geer banget sih.'\n\nKamu: 'Wkwk bercanda.'\n\nLala: '**menahan senyum**'\n\nLala: 'Aku tahu kali.'\n\nLala: 'Tapi... jangan bilang gitu keras-keras juga dong. Orang-orang jadi lihat.'\n\nLala: '**memalingkan wajah dan menjadi lebih kaku**'"
+          },
+          {
+            "text": "3. 'Oh yaudah, aku pergi dulu.'",
+            "benar": false,
+            "alasan": "Lala sebenarnya masih ingin melanjutkan percakapan, tetapi kamu malah langsung mengakhirinya.",
+            "nextDialogBeforeGameOver": "Kamu: 'Oh yaudah, aku pergi dulu.'\n\nLala: 'Oh... iya.'\n\nKamu: '**mulai berbalik**'\n\nLala: 'Eh, Wahyu.'\n\nKamu: 'Kenapa?'\n\nLala: '...'\n\nKamu: '**menunggu Lala melanjutkan ucapannya**'\n\nLala: 'Enggak. Gak jadi.'\n\nKamu: 'Oh.'\n\nLala: 'Yaudah sana.'\n\nLala: '**terlihat sedikit kecewa lalu memalingkan wajah**'"
+          },
+          {
+            "text": "4. 'Tumben gak sama Vera.'",
+            "benar": false,
+            "alasan": "Lala merasa kamu lebih memperhatikan keberadaan Vera dibandingkan dirinya dan menjawab sedikit ketus.",
+            "nextDialogBeforeGameOver": "Kamu: 'Tumben gak sama Vera.'\n\nLala: 'Kenapa? Nyariin Vera?'\n\nKamu: 'Enggak, cuma nanya.'\n\nLala: 'Oh.'\n\nKamu: 'Yang lain juga gak kelihatan.'\n\nLala: 'Mereka masih di kelas.'\n\nLala: 'Kalau mau ketemu Vera nanti juga balik kelas.'\n\nKamu: 'Lah, aku gak nyariin dia.'\n\nLala: 'Iya, siapa juga yang bilang kamu nyariin.'\n\nLala: '**mulai berbicara dengan nada ketus**'"
+          }
+        ]
+      },
+      {
+        "id": 17,
+        "narasi": "",
+        "dialog": "Kamu: 'Kamu beli apa?'\n\nLala: 'Cuma beli minum sama roti.'\n\nKamu: 'Oh.'\n\nLala: 'Kamu sendiri?'\n\nKamu: 'Belum tahu. Lagi lihat-lihat.'\n\nLala: 'Oh...'\n\nKembali terjadi jeda singkat di antara kalian.\n\nLala: 'Eh... soal yang tadi di kelas...'\n\nKamu: 'Yang mana?'\n\nLala langsung terlihat sedikit salah tingkah.\n\nLala: 'Ya... yang Vera ngomong aneh-aneh itu.'\n\nKamu: 'Oh yang katanya kamu suka aku?'\n\nLala: 'IHH BUKAN! Jangan ngomong keras-keras!'\n\nKamu: 'Aku ngomong biasa aja.'\n\nLala: 'Pokoknya jangan percaya Vera. Dia emang suka iseng.'",
+        "penjelasan": "",
+        "backgroundAndScene": "",
+        "pilihan": [
+          {
+            "text": "1. 'Santai aja, aku juga gak terlalu mikirin.'",
+            "benar": true
+          },
+          {
+            "text": "2. 'Emang kalau beneran suka kenapa?'",
+            "benar": false,
+            "alasan": "Lala langsung panik dan merasa kamu sengaja menggodanya.",
+            "nextDialogBeforeGameOver": "Kamu: 'Emang kalau beneran suka kenapa?'\n\nLala: 'Hah?!'\n\nKamu: 'Ya nanya aja.'\n\nLala: 'Kalau... misalnya ya, misalnya ada yang suka, emang kenapa?'\n\nKamu: 'Nah aku juga nanya itu.'\n\nLala: '**terdiam sambil menahan senyum gugup**'\n\nLala: 'Ih, apaan sih. Jangan dibalik-balik!'\n\nKamu: 'Lah?'\n\nLala: 'Pokoknya aku gak suka kamu! Jangan geer!'\n\nLala: '**langsung memalingkan wajah dengan panik**'"
+          },
+          {
+            "text": "3. 'Tapi tadi kamu memang lihat aku terus.'",
+            "benar": false,
+            "alasan": "Lala semakin malu karena merasa ketahuan memperhatikanmu sejak di kelas.",
+            "nextDialogBeforeGameOver": "Kamu: 'Tapi tadi kamu memang lihat aku terus.'\n\nLala: 'Enggak terus kali.'\n\nKamu: 'Berarti lihat dong?'\n\nLala: '...'\n\nLala: '**tersenyum kecil karena sadar salah bicara**'\n\nLala: 'Ya mungkin sekali dua kali.'\n\nKamu: 'Nah.'\n\nLala: 'Tapi bukan berarti apa-apa ya! Jangan malah nyimpulin aneh-aneh.'\n\nLala: '**menunduk malu dan menjadi lebih kaku**'"
+          },
+          {
+            "text": "4. 'Berarti bener dong kamu suka aku?'",
+            "benar": false,
+            "alasan": "Lala langsung menyangkal keras dan pembicaraan menjadi jauh lebih canggung.",
+            "nextDialogBeforeGameOver": "Kamu: 'Berarti bener dong kamu suka aku?'\n\nLala: '...'\n\nLala: '**terdiam dan tidak langsung menyangkal**'\n\nKamu: 'Kok diem?'\n\nLala: 'Aku...'\n\nLala: 'ENGGAK! Maksudku apaan sih kamu tiba-tiba nyimpulin begitu?!'\n\nKamu: '**melirik siswa lain yang mulai menoleh ke arah kalian**'\n\nLala: 'Tuh kan! Gara-gara kamu jadi diliatin orang!'\n\nLala: '**menunduk malu dan memilih diam**'"
+          },
+          {
+            "text": "5. 'Aku percaya Vera sih.'",
+            "benar": false,
+            "alasan": "Lala kesal karena klarifikasinya sama sekali tidak kamu percaya.",
+            "nextDialogBeforeGameOver": "Kamu: 'Aku percaya Vera sih.'\n\nLala: 'Oh ya?'\n\nKamu: 'Iya.'\n\nLala: 'Yaudah, percaya aja.'\n\nLala: '**tersenyum kecil**'\n\nKamu: 'Kok santai?'\n\nLala: 'Emangnya harus gimana?'\n\nKamu: 'Kirain kamu bakal protes.'\n\nLala: 'Buat apa aku jelasin kalau kamu lebih percaya Vera?'\n\nLala: '**berhenti tersenyum lalu memilih diam**'"
+          }
+        ]
+      },
+      {
+        "id": 18,
+        "narasi": "",
+        "dialog": "Kamu: 'Santai aja, aku juga gak terlalu mikirin.'\n\nLala: 'Siapa juga yang nyuruh kamu mikirin.'\n\nKamu: 'Lah tadi kamu sendiri yang bahas.'\n\nLala: 'Aku cuma klarifikasi aja.'\n\nKamu: 'Iya iya.'\n\nLala: 'Jangan iya iya gitu.'\n\nKamu: 'Terus harus jawab apa?'\n\nLala terdiam sebentar kemudian memalingkan wajah.\n\nLala: 'Ya terserah kamu.'\n\nKamu: 'Aneh.'\n\nLala: 'Ihh kamu yang aneh.'\n\nPenjual: 'Mbak, pesanannya sudah.'\n\nLala: 'Oh iya, makasih Pak.'\n\nLala mengambil pesanannya lalu menoleh lagi kepadamu.\n\nLala: 'Aku balik dulu.'",
+        "penjelasan": "",
+        "backgroundAndScene": "",
+        "pilihan": [
+          {
+            "text": "1. 'Iya, hati-hati.'",
+            "benar": true
+          },
+          {
+            "text": "2. 'Tunggu, balik bareng aja.'",
+            "benar": false,
+            "alasan": "Lala langsung salah tingkah karena mengira kamu sengaja ingin berjalan berdua dengannya.",
+            "nextDialogBeforeGameOver": "Kamu: 'Tunggu, balik bareng aja.'\n\nLala: 'Hah? B-bareng?'\n\nKamu: 'Iya, kan sama-sama ke kelas.'\n\nLala: 'Oh... iya juga sih.'\n\nLala: '**mengangguk pelan**'\n\nLala: 'Tapi...'\n\nKamu: 'Kenapa?'\n\nLala: 'Gak jadi deh! Aku mau ke tempat lain dulu.'\n\nKamu: 'Lah?'\n\nLala: 'Pokoknya kamu duluan aja!'\n\nLala: '**buru-buru pergi ke arah lain**'"
+          },
+          {
+            "text": "3. 'Yaudah sana.'",
+            "benar": false,
+            "alasan": "Nada jawabanmu terdengar terlalu cuek dan Lala sedikit kesal meskipun tidak mengakuinya.",
+            "nextDialogBeforeGameOver": "Kamu: 'Yaudah sana.'\n\nLala: 'Iya.'\n\nLala: 'Eh.'\n\nKamu: 'Apa?'\n\nLala: 'Gak ada.'\n\nKamu: 'Aneh.'\n\nLala: 'Kamu yang aneh.'\n\nLala: '**tersenyum tipis**'\n\nLala: 'Tapi kamu cuek banget sih.''"
+          }
+        ]
+      },
+      {
+        "id": 19,
+        "narasi": "",
+        "dialog": "Kamu: 'Iya, hati-hati.'\n\nLala: 'Iya...'",
+        "penjelasan": "",
+        "backgroundAndScene": "",
+        "pilihan": [
+          null
+        ]
+      },
+      {
+        "id": 19,
+        "narasi": "Lala sempat terdiam sesaat setelah menjawab pelan lalu berjalan meninggalkan kantin. Kamu sendiri tidak terlalu memikirkan percakapan tadi dan kembali mencari Rehan. Setelah bertemu dengannya dan menghabiskan waktu istirahat, kalian berdua kembali menuju kelas. Ketika masuk, Vera, Febri, Sera, dan Lala sudah berada di tempat masing-masing. Lala sempat melirik ke arahmu, tetapi buru-buru mengalihkan pandangan ketika kamu hampir melihatnya.",
+        "dialog": "Lala (melirik wahyu): '...'\n\nRehan: 'Akhirnya balik juga.'\n\nVera: 'Lama banget kalian.'\n\nRehan: 'Kantinnya rame.'\n\nVera: 'Terus dapet makan gak?'\n\nRehan: 'Dapet lah nih sosis goreng enak banget sampe kubawa kekelas buat nanti pas pelajaran sambil ngemil hehe.'\n\nRehan: 'Eh iya Ver, tadi Wahyu ketemu Lala di kantin.'\n\n.\n\nLala(tersedak minuman): 'HAH? **uhuk,uhuk**'\n\n Lala:'ISH Rehan!'\n\nVera: 'HAH?! SERIUS?!'\n\nFebri: 'Loh kok bisa?'\n\nSera: 'Ketemu berdua?'\n\nRehan: 'Iya. Tadi pas aku lagi beli makan, mereka ketemu.'",
+        "penjelasan": "",
+        "backgroundAndScene": "Background kembali ke ruang kelas yang sama kaya sebelumnya.",
+        "pilihan": [
+          {
+            "text": "1. 'Iya, tadi cuma ketemu sama ngobrol bentar.'",
+            "benar": true
+          },
+          {
+            "text": "2. 'Rehan ngapain sih diumbar segala?'",
+            "benar": false,
+            "alasan": "Reaksi defensifmu malah membuat Vera semakin curiga kalau ada sesuatu yang terjadi.",
+            "nextDialogBeforeGameOver": "Kamu: 'Rehan ngapain sih diumbar segala?'\n\nRehan: 'Lah, aku cuma cerita doang.'\n\nVera: 'Santai Yu, kita juga gak mikir aneh-aneh kok.'\n\nFebri: 'Iya, ketemu di kantin doang kan.'\n\nKamu: 'Nah.'\n\nVera: '**menyipitkan mata sambil tersenyum jahil**'\n\nVera: 'Tapi... kenapa kamu defensif banget kalau emang cuma ketemu biasa?'\n\nRehan: 'Nah loh.'\n\nLala: 'Udah ah! Jangan dibahas lagi!'"
+          },
+          {
+            "text": "3. 'Tadi Lala gugup banget ketemu aku.'",
+            "benar": false,
+            "alasan": "Lala langsung malu sekaligus kesal karena kamu membocorkan sikapnya di depan teman-temannya.",
+            "nextDialogBeforeGameOver": "Kamu: 'Tadi Lala gugup banget ketemu aku.'\n\nLala: 'WAHYU!'\n\nVera: 'WADUHHH, ada laporan langsung dari TKP.'\n\nFebri: 'Terus terus?'\n\nKamu: 'Ya cuma gugup aja.'\n\nLala: 'Aku enggak gugup!'\n\nRehan: '**tertawa**'\n\nVera: 'Berarti Wahyu merhatiin Lala sampai tahu dia gugup dong?'\n\nKamu: 'Eh...'\n\nLala: 'Nah tuh! Kenapa malah aku yang dibongkar?!'\n\nLala: '**menatapmu dengan kesal sekaligus malu**'"
+          },
+          {
+            "text": "4. 'Enggak kok, kita gak ketemu.'",
+            "benar": false,
+            "alasan": "Lala dan Rehan tahu kamu berbohong sehingga jawabanmu malah membuat keadaan semakin mencurigakan.",
+            "nextDialogBeforeGameOver": "Kamu: 'Enggak kok, kita gak ketemu.'\n\nRehan: 'Hah?'\n\nVera: 'Oh, Rehan salah lihat kali.'\n\nKamu: 'Mungkin.'\n\nRehan: '**menatapmu bingung**'\n\nLala: '...'\n\nVera: 'Yaudah kalau gitu.''\n\nLala: 'Tapi... kita emang ketemu kok.'\n\nRehan: 'NAH KAN!'\n\nVera: 'Loh?! Wahyu kenapa malah bohong?'"
+          }
+        ]
+      },
+      {
+        "id": 20,
+        "narasi": "",
+        "dialog": "Kamu: 'Iya, tadi cuma ketemu sama ngobrol bentar.'\n\nVera: 'Ketemu doang katanya.'\n\nFebri: 'Terus ngobrol apa?'\n\nKamu: 'Ya ngobrol biasa.'\n\nVera: '**menoleh ke arah Lala dengan senyum jahil**'.\n\nVera: 'Wihhh ngobrol berdua di kantin nih.'\n\nLala: 'Apaan sih Ver, kebetulan doang!'\n\nSera: 'Kebetulan terus ya dari tadi.'\n\nLala: 'SERAAA!'\n\nFebri: 'Tadi di kelas saling pandang, sekarang ketemu lagi di kantin.'\n\nVera: 'Ini mah takdir kayaknya.'\n\nKamu: 'Lebay banget.'\n\nVera: 'Wahyu mah santai banget ya.'\n\nKamu: 'Ya emang cuma ketemu biasa.'\n\nLala: 'Nah tuh, dengerin. Biasa aja.'\n\nVera: 'Iya biasa aja, tapi muka kamu kok merah La?'\n\nLala: 'Panas tau kelasnya!'\n\nFebri: 'Padahal kipas nyala.'\n\nLala: 'Kalian diem gak sih?!'",
+        "penjelasan": "",
+        "backgroundAndScene": "",
+        "pilihan": [
+          {
+            "text": "1. 'Udah jangan digangguin, kasihan Lala.'",
+            "benar": true
+          },
+          {
+            "text": "2. 'Tuh kan, mukanya merah beneran.'",
+            "benar": false,
+            "alasan": "Lala semakin malu karena kamu malah ikut menggoda bersama teman-temannya.",
+            "nextDialogBeforeGameOver": "Kamu: 'Tuh kan, mukanya merah beneran.'\n\nLala: 'IHH WAHYU!'\n\nVera: 'HAHAHA akhirnya Wahyu ikutan.'\n\nFebri: 'Kompak juga nih sekarang.'\n\nLala: '**menutup sebagian wajahnya sambil tertawa kecil karena malu**'\n\nLala: 'Seneng banget ya kalian ngeledekin aku.'\n\nKamu: 'Bercanda doang.'\n\nLala: 'Iya tahu... tapi kamu jangan ikut-ikutan juga.'\n\nLala: '**memalingkan wajah dan menjadi lebih pendiam**'"
+          },
+          {
+            "text": "3. 'Jangan-jangan beneran suka aku.'",
+            "benar": false,
+            "alasan": "Lala langsung menyangkal keras dan menjadi kesal karena kamu ikut memperkeruh candaan mereka.",
+            "nextDialogBeforeGameOver": "Kamu: 'Jangan-jangan beneran suka aku.'\n\nVera: 'WADUHHH!'\n\nFebri: 'Wahyu akhirnya ngomong juga.'\n\nLala: '**menatapmu dengan wajah memerah**'\n\nLala: '...'\n\nLala: 'ENGGAK! Geer banget sih kamu!'\n\nVera: 'Wkwk kena semprot.'\n\nLala: 'Kalian juga! Jangan bikin dia makin geer!'\n\nLala: '**menatapmu dengan kesal**'"
+          },
+          {
+            "text": "4. 'Aku juga mulai curiga sih.'",
+            "benar": false,
+            "alasan": "Lala merasa kamu tidak menganggap serius klarifikasinya saat di kantin.",
+            "nextDialogBeforeGameOver": "Kamu: 'Aku juga mulai curiga sih.'\n\nLala: 'Hah?'\n\nVera: 'Nahhh akhirnya sadar juga.'\n\nSera: 'Terlambat banget.'\n\nKamu: 'Ya kalian ngomongin terus dari tadi.'\n\nLala: '...'\n\nLala: '**menunggu ucapanmu berikutnya**'\n\nKamu: 'Tapi ya entahlah.'\n\nLala: 'Tadi di kantin aku udah jelasin kan!'\n\nVera: 'Wih, sampai ada klarifikasi khusus berdua nih?'\n\nLala: 'Aduh...'"
+          },
+          {
+            "text": "5. 'Vera lanjut terus, seru juga.'",
+            "benar": false,
+            "alasan": "Lala merasa kamu sengaja membiarkan dirinya terus menjadi bahan ledekan.",
+            "nextDialogBeforeGameOver": "Kamu: 'Vera lanjut terus, seru juga.'\n\nVera: 'Nah! Dapat dukungan nih.'\n\nFebri: 'Wkwk habis sudah Lala.'\n\nLala: 'WAHYU?!'\n\nKamu: 'Bercanda.'\n\nLala: 'Hmph.'\n\nLala: '**tersenyum kecil**'\n\nVera: 'Oke lanjut, tadi di kantin ngapain aja?'\n\nLala: 'STOP! Aku gak kasih izin!'\n\nLala: '**menatapmu**'\n\nLala: 'Dan kamu jangan bantuin mereka juga!'\n\nLala: '**menatapmu kesal karena ikut membiarkannya diledek**'"
+          }
+        ]
+      },
+      {
+        "id": 21,
+        "narasi": "",
+        "dialog": "Kamu: 'Udah jangan digangguin, kasihan Lala.'\n\nVera: 'Cieee dibelain.'\n\nKamu: 'Bukan dibelain, kalian aja berisik.'\n\nFebri: 'Waduh jawabannya dingin.'\n\nSera: 'Wahyu kayaknya emang gak ngeh deh.'\n\nVera: 'Yang satu santai, yang satu panik sendiri.'\n\nLala: 'Siapa yang panik?!'\n\nRehan: 'Ya kamu, La.'\n\nLala: 'Rehan ikut-ikutan lagi!'\n\nKamu hanya menggeleng kecil lalu membuka buku di atas meja.\n\nVera: 'Tuh kan, orangnya malah gak peduli.'\n\nLala: 'Ya bagus dong! Emangnya aku peduli?!'\n\nFebri: 'Kita juga gak bilang kamu peduli.'\n\nLala langsung terdiam sesaat.\n\nLala: '...berisik.'",
+        "penjelasan": "",
+        "backgroundAndScene": "",
+        "pilihan": [
+          {
+            "text": "1. Tetap membuka buku dan tidak menanggapi lagi.",
+            "benar": true
+          },
+          {
+            "text": "2. 'Lala emang kenapa sih dari tadi?'",
+            "benar": false,
+            "alasan": "Lala semakin salah tingkah karena kamu justru menyoroti tingkah lakunya secara langsung.",
+            "nextDialogBeforeGameOver": "Kamu: 'Lala emang kenapa sih dari tadi?'\n\nLala: 'Aku? Gak kenapa-kenapa.'\n\nVera: 'Tuh kan, biasa aja katanya.'\n\nKamu: 'Ya aku cuma nanya.'\n\nLala: 'Iya, santai aja.'\n\nLala: '**tersenyum tipis**'\n\nFebri: 'Tapi tadi paniknya kelihatan banget sih.'\n\nLala: 'FEBRI!'\n\nVera: 'Nah kan, baru dibilang langsung panik lagi.'\n\nLala: '**semakin salah tingkah dan menunduk**'"
+          },
+          {
+            "text": "3. 'Udah ngaku aja La.'",
+            "benar": false,
+            "alasan": "Kamu ikut-ikutan menjodohkan diri sendiri dengan Lala sehingga dia langsung kesal dan menyangkal.",
+            "nextDialogBeforeGameOver": "Kamu: 'Udah ngaku aja La.'\n\nLala: 'Ngaku apaan?'\n\nKamu: 'Ya... yang mereka omongin.'\n\nVera: '**menutup mulut menahan tawa**'\n\nLala: '**menatapmu beberapa detik tanpa menjawab**'\n\nLala: 'Kalau aku ngaku emangnya kamu mau gimana?'\n\nKamu: 'Hah?'\n\nLala: '**langsung tersadar dengan ucapannya sendiri dan panik**'\n\nLala: 'BUKAN! Maksudku gak ada yang perlu diakuin!'\n\nVera: 'WADUHHH keceplosan nih!'\n\nLala: 'DIEM KALIAN!'\n\nLala: '**menunduk sangat malu sekaligus kesal**'"
+          }
+        ]
+      },
+      {
+    "id": 22,
+    "narasi": "",
+    "dialog": "Tak lama kemudian guru kembali masuk ke dalam kelas dan semua murid kembali ke tempat duduk masing-masing.\n\nGuru: 'Oke semuanya, istirahatnya sudah selesai ya. Silakan kembali ke tempat duduk masing-masing.'\n\nRehan: 'Yah mulai lagi.'\n\nKamu: 'Baru juga masuk udah ngeluh.'\n\nRehan: 'Abis makan bawaannya ngantuk.'\n\nKamu: 'Tidur aja sekalian.'\n\nRehan: 'Nanti hari pertama langsung dicatet guru lagi.'\n\nGuru: 'Yang belakang masih ngobrol, sudah selesai belum?'\n\nRehan: 'Sudah Bu.'\n\nKamu: '**menahan tawa**'",
+    "penjelasan": "",
+    "backgroundAndScene": "",
+    "pilihan": [
+      {
+        "text": "1. Fokus mengikuti pelajaran.",
+        "benar": true
+      },
+      {
+        "text": "2. Bisik ke Rehan: 'Tidur aja Han, nanti kubangunin.'",
+        "benar": false,
+        "alasan": "Kamu malah mendorong Rehan untuk tidur saat guru sedang mengajar.",
+        "nextDialogBeforeGameOver": "Kamu berbisik: 'Tidur aja Han, nanti kubangunin.'\n\nRehan: 'Serius?'\n\nKamu: 'Iya santai.'\n\nRehan: 'Wah boleh juga.'\n\nRehan: '**menaruh kepala di atas meja**'\n\nGuru: 'Rehan?'\n\nRehan: '**langsung mengangkat kepala**'\n\nRehan: 'I-iya Bu?'\n\nGuru: 'Hari pertama sudah tidur di kelas?'\n\nRehan: 'Enggak Bu...'\n\nRehan berbisik: 'Wahyu sialan kamu.'"
+      },
+      {
+        "text": "3. Ikut ngobrol pelan dengan Rehan selama guru menjelaskan.",
+        "benar": false,
+        "alasan": "Obrolan kalian akhirnya menarik perhatian guru.",
+        "nextDialogBeforeGameOver": "Kamu: 'Han, kantinnya ternyata lumayan juga ya.'\n\nRehan: 'Nah kan, besok kita coba yang sebelah sana.'\n\nKamu: 'Boleh tuh.'\n\nGuru: 'Wahyu, Rehan.'\n\nKamu: 'Iya Bu?'\n\nGuru: 'Sepertinya pembicaraan kalian lebih menarik daripada penjelasan Ibu ya?'\n\nRehan: 'Enggak Bu...'\n\nKamu: 'Maaf Bu.'"
+      }
+    ]
+  },
+  {
+    "id": 23,
+    "narasi": "Pelajaran kembali berlangsung seperti biasa. Namun karena sekolah baru mulai aktif kembali setelah lama menjalani pembelajaran dari rumah, kegiatan hari ini tidak berlangsung sampai sore seperti jadwal normal. Guru hanya memberikan sedikit materi pengantar dan beberapa informasi mengenai pelajaran selanjutnya. Tidak terasa waktu berjalan hingga akhirnya guru menutup pembelajaran lebih cepat dari biasanya.",
+    "dialog": "Guru: 'Baik, untuk hari ini cukup sampai sini dulu.'\n\nGuru: 'Karena ini masih hari pertama kalian kembali belajar langsung di sekolah, kalian diperbolehkan pulang lebih awal.'\n\nRehan pelan: 'Wah enak juga kalau tiap hari begini.'\n\nKamu: 'Mimpi.'\n\nGuru: 'Besok sudah mulai mengikuti jadwal seperti yang sudah dibagikan ya.'\n\nMurid-murid: 'Baik Bu.'\n\nGuru: 'Hati-hati di jalan semuanya.'",
+    "penjelasan": "",
+    "backgroundAndScene": "",
+    "pilihan": [
+      null
+    ]
+  },
+  {
+    "id": 24,
+    "narasi": "Bel pulang berbunyi dan kalian mulai membereskan barang masing-masing sebelum keluar dari kelas.",
+    "dialog": "Rehan: 'Yu, aku duluan ya. Ada yang jemput di depan.'\n\nKamu: 'Iya Han, hati-hati.'\n\nRehan: 'Besok ketemu lagi.'\n\nKamu: 'Sip.'\n\nRehan: 'Vera, Febri, Sera, Lala, duluan ya!'\n\nVera: 'Iyaa Han.'\n\nFebri: 'Dah Rehan.'\n\nLala: 'Dah.'",
+    "penjelasan": "",
+    "backgroundAndScene": "",
+    "pilihan":[null]
+  },
+  {
+    "id": 24,
+    "narasi": "Setelah keluar dari kelas, kamu berjalan menyusuri lorong sekolah. Tidak jauh darimu ternyata Vera, Febri, Sera, dan Lala juga masih berada di lorong sambil membawa tas masing-masing.",
+    "dialog": "Vera memperhatikan: ....",
+    "penjelasan":"checkpoint",
+    "backgroundAndScene":"lorong kelas",
+    "pilihan": [
+      {
+        "text": "1. (Tetap berjalan santai melewati mereka.)",
+        "benar": true
+      },
+      {
+        "text": "2. Sengaja menunggu di dekat mereka.",
+        "benar": false,
+        "alasan": "Kamu sebenarnya tidak memiliki alasan untuk menunggu dan tingkahmu malah mengundang kecurigaan Vera.",
+        "nextDialogBeforeGameOver": "Vera: 'Loh Wahyu, kok berhenti?'\n\nKamu: 'Enggak, santai aja.'\n\nFebri: 'Nunggu siapa nih?'\n\nKamu: 'Gak nunggu siapa-siapa.'\n\nVera: '**tersenyum jahil**'\n\nVera: 'Ohhh... gak nunggu siapa-siapa katanya.'\n\nLala: 'Jangan lihat aku!'\n\nKamu: 'Lah aku juga gak bilang apa-apa.'"
+      }
+    ]
+  },
+  {
+    "id": 25,
+    "narasi": "",
+    "dialog": "Vera: 'Eh Wahyu!'\n\nKamu berhenti dan menoleh: 'Kenapa?'\n\nVera: 'Kamu langsung pulang?'\n\nKamu: 'Iya.'\n\nFebri: 'Sendiri?'\n\nKamu: 'Iya, emang kenapa?'\n\nVera: 'Enggak, nanya aja.'\n\nFebri kemudian melihat ke arah Lala: 'Kalau Lala belum pulang nih.'\n\nLala: 'Apaan sih bawa-bawa aku.'\n\nVera: 'Loh kan bener, kamu masih nunggu dijemput.'\n\nLala: 'Iya terus kenapa?'\n\nFebri: 'Kasihan sendirian nunggunya.'\n\nSera: 'Kita juga bentar lagi dijemput masing-masing.'\n\nVera: '**tersenyum jahil**'\n\nVera: 'Yaudah daripada nunggu lama, pulang bareng Wahyu aja sana.'\n\nLala: 'HAH?!'\n\nFebri: 'Nah boleh tuh.'\n\nLala: 'Ihh kalian apaan sih!'\n\nVera:'perasaan tadi pas pelajaran bilang pengen bareng sama wahyu'\n\nLala: mana ada, enggak ya\n\nVera: 'Yee malu malu kucing nih lala, Wahyu gimana? Mau ditemenin Lala gak nih?'",
+    "penjelasan": "",
+    "backgroundAndScene": "",
+    "pilihan": [
+      {
+        "text": "1. 'Enggak ah, aku pulang sendiri aja.'",
+        "benar": true
+      },
+      {
+        "text": "2. 'Boleh aja, kalau Lala mau.'",
+        "benar": false,
+        "alasan": "Kamu justru menanggapi serius candaan Vera padahal sebelumnya Lala sudah memintamu untuk tidak memikirkan omongan mereka.",
+        "nextDialogBeforeGameOver": "Kamu: 'Boleh aja, kalau Lala mau.'\n\nLala: 'Hah?'\n\nVera: 'WADUHHH!'\n\nFebri: 'Eh diterima dong.'\n\nLala: '**wajahnya mulai memerah**'\n\nLala: 'A-aku kan gak bilang mau!'\n\nKamu: 'Ya makanya aku bilang kalau kamu mau.'\n\nLala: 'Ihh...'\n\nVera: 'La, kesempatan nih.'\n\nLala: '**menunduk sebentar**'\n\nLala: 'Enggak! Aku tetep nunggu dijemput aja!'\n\nKamu: 'Oh... yaudah.'"
+      },
+      {
+        "text": "3. 'Lala mau pulang sama aku emangnya?'",
+        "benar": false,
+        "alasan": "Pertanyaanmu langsung mengarahkan semua perhatian ke Lala dan membuatnya sangat malu.",
+        "nextDialogBeforeGameOver": "Kamu: 'Lala mau pulang sama aku emangnya?'\n\nLala: 'HAH?!'\n\nFebri: '**tertawa**'\n\nFebri: 'Nah La, ditanya langsung tuh.'\n\nVera: 'Jawab dong.'\n\nLala: 'ENGGAK! Siapa juga yang mau!'\n\nKamu: 'Aku cuma nanya.'\n\nLala: 'Ya gak usah nanya kayak gitu juga!'\n\nLala: '**memalingkan wajah dengan malu**'"
+      },
+      {
+        "text": "4. 'Kalau gitu ayo La.'",
+        "benar": false,
+        "alasan": "Kamu terlalu cepat memutuskan seolah Lala sudah setuju untuk pulang bersamamu.",
+        "nextDialogBeforeGameOver": "Kamu: 'Kalau gitu ayo La.'\n\nLala: 'Hah?! Ayo kemana?'\n\nKamu: 'Pulang.'\n\nVera: 'WKWK langsung gas.'\n\nFebri: 'Cepet banget.'\n\nLala: '**panik**'\n\nLala: 'Aku belum bilang iya kali!'\n\nKamu: 'Kirain tadi...'\n\nLala: 'Itu Vera yang ngomong, bukan aku!'\n\nVera: 'Yah gagal deh.'"
+      },
+      {
+        "text": "5. 'Vera, kamu pengen banget ya aku sama Lala?'",
+        "benar": false,
+        "alasan": "Ucapanmu membuat candaan mereka semakin menjadi-jadi dan Lala kembali menjadi pusat perhatian.",
+        "nextDialogBeforeGameOver": "Kamu: 'Vera, kamu pengen banget ya aku sama Lala?'\n\nVera: 'IYAAA!'\n\nFebri: 'Wkwk jujur banget.'\n\nLala: 'VERA!'\n\nVera: 'Loh ditanya ya kujawab.'\n\nKamu: 'Pantes dari tadi.'\n\nVera: 'Kalian lucu soalnya.'\n\nLala: '**menutup wajahnya sebentar**'\n\nLala: 'Udah ah, aku malu tau!'"
+      }
+    ]
+  },
+  {
+    "id": 26,
+    "narasi": "Mendengar candaan Vera dan Febri, kamu teringat kembali percakapanmu dengan Lala di kantin tadi. Lala sudah mengatakan kalau Vera memang suka iseng dan memintamu untuk tidak mempercayai omongan mereka. Karena itu kamu tidak terlalu mengambil serius candaan yang kembali mereka lontarkan sekarang.",
+    "dialog": "Kamu: 'Enggak ah, aku pulang sendiri aja.'\n\nLala: 'Enggak kok, aku pulang sendiri aja.'\n\nVera: 'Lah siapa juga yang nanya kamu, La?'\n\nLala: 'Ya... biar kalian gak ngomong aneh-aneh lagi aja!'\n\nFebri: 'Wkwk padahal belum ada yang ngomong apa-apa.'\n\nLala: 'Ihh kalian tuh.'\n\nKamu: 'Lagipula tadi Lala sendiri udah bilang jangan terlalu dipikirin kalau kalian ngomong aneh-aneh.'\n\nLala: '...'\n\nVera: 'LAH, kalian tadi sampai bahas kita juga di kantin?!'\n\nFebri: 'Waduh ternyata ngobrolnya lebih panjang dari yang kita kira.'\n\nLala: 'BUKAN GITU!'\n\nKamu: 'Tuh kan mulai lagi.'\n\nVera: 'Wkwkwk.'",
+    "penjelasan": "",
+    "backgroundAndScene": "",
+    "pilihan": [
+      {
+        "text": "1. 'Yaudah aku duluan ya, sampai besok.'",
+        "benar": true
+      },
+      {
+        "text": "2. 'Tapi kalau Lala berubah pikiran aku bisa tunggu sih.'",
+        "benar": false,
+        "alasan": "Setelah mengatakan tidak memikirkan candaan mereka, kamu malah terlihat seperti berharap Lala ikut pulang bersamamu.",
+        "nextDialogBeforeGameOver": "Kamu: 'Tapi kalau Lala berubah pikiran aku bisa tunggu sih.'\n\nVera: 'NAHHH!'\n\nFebri: 'Tadi katanya mau pulang sendiri.'\n\nLala: '...'\n\nLala: '**menatapmu sebentar**'\n\nKamu: 'Ya cuma nawarin.'\n\nLala: 'Aku tetep nunggu dijemput kok.'\n\nKamu: 'Oh oke.'\n\nVera: 'Wahyu mulai goyah nih kayaknya.'\n\nLala: 'Udah Ver!'"
+      },
+      {
+        "text": "3. 'Sebenernya aku penasaran juga sih kenapa kalian ngejodoh-jodohin terus.'",
+        "benar": false,
+        "alasan": "Kamu justru membuka kembali topik yang ingin kamu abaikan dan membuat mereka semakin semangat menggoda.",
+        "nextDialogBeforeGameOver": "Kamu: 'Sebenernya aku penasaran juga sih kenapa kalian ngejodoh-jodohin terus.'\n\nVera: 'Mau tau?'\n\nKamu: 'Iya.'\n\nFebri: 'Soalnya dari pagi Lala beda sendiri kalau deket kamu.'\n\nLala: 'FEBRI!'\n\nVera: 'Nah tuh reaksinya.'\n\nKamu: 'Oh...'\n\nLala: '**menatap Vera dan Febri kesal**'\n\nLala: 'Kalian tuh gak bisa diem sehari aja apa?!'"
+      }
+    ]
+  },
+  {
+    "id": 27,
+    "narasi": "",
+    "dialog": "Kamu: 'Yaudah aku duluan ya, sampai besok.'\n\nVera: 'Iyaa, hati-hati Wahyu.'\n\nFebri: 'Dah Wahyu.'\n\nSera: 'Hati-hati.'\n\nKamu: 'Iya.'\n\nKamu melihat sekilas ke arah Lala: 'Duluan ya La.'\n\nLala: 'I-iya... hati-hati.'\n\nKamu: 'Sip.'\n\nSetelah kamu mulai berjalan menjauh, Vera langsung menoleh ke arah Lala.\n\nVera: 'Yah La, ditinggal pulang tuh.'\n\nLala: 'Terus kenapa?'\n\nFebri: 'Padahal kalau tadi kamu bilang mau, bisa pulang bareng.'\n\nLala: 'Siapa juga yang mau pulang bareng dia.'\n\nVera: 'Ohh gitu ya?'\n\nLala: 'Iya!'\n\nFebri: 'Terus kenapa tadi pas Wahyu bilang mau pulang sendiri kamu diem aja?'\n\nLala: 'Aku mau ngomong apa emangnya?!'\n\nVera: 'Misalnya... jangan pulang dulu Wahyu, temenin aku.'\n\nLala: 'IHHH! Mana mungkin aku ngomong begitu!'\n\nSera: 'Wkwk udah, mukanya mulai merah lagi.'\n\nLala: 'Kalian gangguin aku terus dari tadi!'",
+    "penjelasan": "",
+    "backgroundAndScene": "",
+    "pilihan": [
+      null
+    ]
+  },
+  {
+    "id": 28,
+    "narasi": "Kamu terus berjalan menyusuri lorong hingga akhirnya keluar dari area sekolah dan pulang seorang diri. Bagimu, semua kejadian hari ini hanyalah bagian dari hari pertama masuk SMA setelah sekian lama belajar dari rumah. Kamu mendapatkan teman baru bernama Rehan dan mulai mengenal Vera, Febri, Sera, serta Lala. Sementara itu, Lala masih menunggu di sekolah bersama teman-temannya hingga beberapa saat kemudian orang tuanya datang menjemput. Hari pertama sekolah akhirnya berakhir, tanpa kamu menyadari bahwa pertemuan sederhana hari ini akan menjadi awal dari banyak kejadian lain di hari-hari berikutnya.",
+    "dialog": "",
+    "penjelasan": "Chapter 1 selesai.",
+    "backgroundAndScene": "background awan sore hari",
+    "pilihan": [
+      null
+    ]
+  }
+    ]
   ]
 }

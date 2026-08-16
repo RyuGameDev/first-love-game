@@ -6,8 +6,32 @@ const edgePath = "C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.
 const baseUrl = process.env.SMOKE_URL || "http://127.0.0.1:4173";
 const viewportWidth = Number(process.env.SMOKE_WIDTH || 390);
 const viewportHeight = Number(process.env.SMOKE_HEIGHT || 844);
-const outputName = process.env.SMOKE_OUTPUT || "visual-smoke";
+const outputName = process.env.SMOKE_OUTPUT || "mature-dialogue-smoke";
 const outputDir = path.resolve(__dirname, "..", "artifacts", outputName);
+
+function labelledPrefix(page, prefix) {
+  return page.locator(`[aria-label^=${JSON.stringify(prefix)}]`).first();
+}
+
+async function visible(locator) {
+  return locator.isVisible().catch(() => false);
+}
+
+async function advance(page) {
+  const tap = page.locator('[aria-label="Lanjutkan teks"]').first();
+  await tap.waitFor({ state: "visible", timeout: 15000 });
+  await tap.click({ force: true });
+  await page.waitForTimeout(125);
+}
+
+async function advanceUntil(page, locator, label, maximumTaps) {
+  for (let index = 0; index <= maximumTaps; index += 1) {
+    if (await visible(locator)) return;
+    if (index === maximumTaps) break;
+    await advance(page);
+  }
+  throw new Error(`Tidak mencapai ${label} setelah ${maximumTaps} tap.`);
+}
 
 (async () => {
   fs.mkdirSync(outputDir, { recursive: true });
@@ -24,6 +48,9 @@ const outputDir = path.resolve(__dirname, "..", "artifacts", outputName);
     if (message.type() === "error") errors.push(`console: ${message.text()}`);
   });
   page.on("pageerror", (error) => errors.push(`pageerror: ${error.message}`));
+  page.on("requestfailed", (request) => {
+    errors.push(`requestfailed: ${request.url()} :: ${request.failure()?.errorText || "unknown"}`);
+  });
 
   await page.goto(baseUrl, { waitUntil: "domcontentloaded", timeout: 30000 });
   await page.evaluate(() => localStorage.clear());
@@ -31,39 +58,46 @@ const outputDir = path.resolve(__dirname, "..", "artifacts", outputName);
   await page.locator('[aria-label="Mulai"]').first().click({ force: true });
   await page.locator('[aria-label="Mulai"]').first().click({ force: true });
 
-  // Finish every narration page and advance to Rehan's first spoken line.
-  for (let i = 0; i < 12; i += 1) {
-    if (await page.getByText("REHAN", { exact: true }).isVisible().catch(() => false)) break;
-    await page.locator('[aria-label="Lanjutkan teks"]').click({ force: true });
-    await page.waitForTimeout(120);
-  }
-  await page.waitForTimeout(350);
-  await page.screenshot({ path: path.join(outputDir, "07-rehan-dialogue.png") });
-  await page.locator('[aria-label="Lanjutkan teks"]').click({ force: true });
-  await page.waitForTimeout(90);
-  await page.screenshot({ path: path.join(outputDir, "08-rehan-dialogue-full.png") });
+  const firstRehan = labelledPrefix(page, "Rehan: Eh, bangku di sebelahmu kosong nih");
+  await advanceUntil(page, firstRehan, "dialog pertama Rehan", 40);
+  const firstRehanWasVisible = await visible(firstRehan);
+  await page.waitForTimeout(180);
+  await page.screenshot({ path: path.join(outputDir, "01-rehan-dialogue-typing.png") });
+  await advance(page);
+  await page.screenshot({ path: path.join(outputDir, "02-rehan-dialogue-full-page.png") });
 
-  // Advance through the first choice and capture Wahyu's first spoken line.
-  await page.locator('[aria-label="Lanjutkan teks"]').click({ force: true });
-  await page.waitForTimeout(90);
-  await page.locator('[aria-label="Kosong kok, Mas. Duduk saja."]').click({ force: true });
-  for (let i = 0; i < 18; i += 1) {
-    if (await page.getByText("WAHYU", { exact: true }).isVisible().catch(() => false)) break;
-    const next = page.locator('[aria-label="Lanjutkan teks"]');
-    if (!(await next.count())) break;
-    await next.click({ force: true });
-    await page.waitForTimeout(105);
-  }
-  await page.locator('[aria-label="Lanjutkan teks"]').click({ force: true });
-  await page.waitForTimeout(90);
-  await page.screenshot({ path: path.join(outputDir, "09-wahyu-dialogue-full.png") });
+  const correctChoice = page.locator('[aria-label="Kosong kok mas, duduk saja"]').first();
+  await advanceUntil(page, correctChoice, "pilihan pertama", 24);
+  await page.screenshot({ path: path.join(outputDir, "03-choice-wahyu-left.png") });
+  await correctChoice.click({ force: true });
 
-  fs.writeFileSync(
-    path.join(outputDir, "dialogue-report.json"),
-    JSON.stringify({ url: baseUrl, errors, hasRehan: await page.getByText("REHAN", { exact: true }).isVisible().catch(() => false) }, null, 2),
-  );
+  const wahyuAnswer = labelledPrefix(page, "Wahyu: Kosong kok mas, duduk saja");
+  await wahyuAnswer.waitFor({ state: "visible", timeout: 15000 });
+  const correctAnswerWasSpoken = await visible(wahyuAnswer);
+  await page.waitForTimeout(180);
+  await page.screenshot({ path: path.join(outputDir, "04-correct-answer-wahyu-left.png") });
+  await advance(page);
+  await page.screenshot({ path: path.join(outputDir, "05-correct-answer-full-page.png") });
+
+  const report = {
+    url: baseUrl,
+    viewport: { width: viewportWidth, height: viewportHeight },
+    errors,
+    assertions: {
+      firstRehanVisible: firstRehanWasVisible,
+      correctAnswerIsSpoken: correctAnswerWasSpoken,
+      noPrematureGameOver: !await visible(page.getByText("MOMEN INI BERAKHIR", { exact: true })),
+    },
+  };
+  fs.writeFileSync(path.join(outputDir, "dialogue-report.json"), JSON.stringify(report, null, 2));
   await browser.close();
-  if (errors.length) process.exitCode = 1;
+
+  const failed = Object.entries(report.assertions).filter(([, passed]) => !passed);
+  if (errors.length || failed.length) {
+    if (errors.length) console.error(errors.join("\n"));
+    if (failed.length) console.error(`Assertion gagal: ${failed.map(([name]) => name).join(", ")}`);
+    process.exitCode = 1;
+  }
 })().catch((error) => {
   console.error(error);
   process.exitCode = 1;

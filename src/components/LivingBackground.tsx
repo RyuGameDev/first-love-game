@@ -14,7 +14,21 @@ interface LivingBackgroundProps {
 }
 
 function backgroundSource(backgroundId: BackgroundId) {
-  return backgroundId === "school_gate_morning" ? backgrounds.schoolGateMorning : backgrounds.classroomMorning;
+  switch (backgroundId) {
+    case "classroom_teacher_desk":
+      return backgrounds.classroomTeacherDesk;
+    case "school_cafeteria":
+      return backgrounds.schoolCafeteria;
+    case "school_corridor":
+      return backgrounds.schoolCorridor;
+    case "afternoon_sky":
+      return backgrounds.afternoonSky;
+    case "school_gate_morning":
+      return backgrounds.schoolGateMorning;
+    case "classroom_morning":
+    default:
+      return backgrounds.classroomMorning;
+  }
 }
 
 export function LivingBackground({

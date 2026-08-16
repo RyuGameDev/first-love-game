@@ -1,5 +1,7 @@
 import { chapter1 } from './chapter1';
 import type {
+  ChoiceReaction,
+  ChoiceReactionBeat,
   FailedChoiceResultState,
   ReadingStoryState,
   StageActor,
@@ -17,6 +19,34 @@ function nodeAt<NodeId extends string>(
   nodeId: string,
 ): StoryNode<NodeId> | undefined {
   return isStoryNodeId(chapter, nodeId) ? chapter.nodes[nodeId] : undefined;
+}
+
+function locationAt(stage: StageDirection): string {
+  return stage.locationId ?? stage.backgroundId;
+}
+
+/**
+ * Normalises old single-copy reactions into the same ordered playback model as
+ * new chapters. Keeping this at the engine boundary lets existing story data
+ * remain playable while new failures use authored dialogue sequences.
+ */
+export function getChoiceReactionBeats(
+  reaction: ChoiceReaction,
+): readonly ChoiceReactionBeat[] {
+  if (reaction.beats?.length) return reaction.beats;
+  return [{ kind: 'narration', text: reaction.text, stage: reaction.stage }];
+}
+
+export function getFailureReactionBeat(
+  state: StoryState,
+): ChoiceReactionBeat | undefined {
+  if (state.phase !== 'choice_result') return undefined;
+  return getChoiceReactionBeats(state.reaction)[state.reactionBeatIndex];
+}
+
+export function isFailureReactionComplete(state: StoryState): boolean {
+  return state.phase === 'choice_result'
+    && state.reactionBeatIndex >= getChoiceReactionBeats(state.reaction).length;
 }
 
 export function createInitialStoryState<NodeId extends string>(
@@ -52,23 +82,24 @@ function moveToNode<NodeId extends string>(
   const current = nodeAt(chapter, state.currentNodeId);
   const enteredNewLocation =
     current !== undefined &&
-    current.stage.backgroundId !== destination.stage.backgroundId;
+    locationAt(current.stage) !== locationAt(destination.stage);
 
   return {
     phase: 'reading',
     chapterId: chapter.id,
     currentNodeId: nodeId,
     // A retry restarts the current location, not the most recent decision.
-    // Background IDs are the canonical location boundary in story data.
+    // `locationId` keeps camera-angle changes inside one logical checkpoint.
     checkpointNodeId: enteredNewLocation ? destination.id : state.checkpointNodeId,
     history: [...state.history, { nodeId }],
   };
 }
 
 /**
- * Advances narration/dialogue beats or marks an ending completed. Choice
- * results are failures only and intentionally wait for retry; successful
- * choices move to their destination directly in selectChoice.
+ * Advances narration/dialogue beats, including the short reaction sequence
+ * after a failed answer, or marks an ending completed. Once every failed
+ * reaction beat has played, the result intentionally remains stable until the
+ * player explicitly retries or leaves for the menu.
  */
 export function advanceStory<NodeId extends string>(
   state: StoryState,
@@ -78,7 +109,14 @@ export function advanceStory<NodeId extends string>(
     return state;
   }
 
-  if (state.phase === 'choice_result') return state;
+  if (state.phase === 'choice_result') {
+    const reactionBeatCount = getChoiceReactionBeats(state.reaction).length;
+    if (state.reactionBeatIndex >= reactionBeatCount) return state;
+    return {
+      ...state,
+      reactionBeatIndex: state.reactionBeatIndex + 1,
+    };
+  }
 
   const currentNode = nodeAt(chapter, state.currentNodeId);
   if (!currentNode) return createInitialStoryState(chapter);
@@ -121,7 +159,7 @@ export function selectChoice<NodeId extends string>(
 
   if (choice.outcome === 'correct') {
     // Treat choosing and advancing as one reducer transaction. The location
-    // checkpoint is preserved unless the destination changes background.
+    // checkpoint is preserved unless the destination changes semantic location.
     const committedState: ReadingStoryState = {
       phase: 'reading',
       chapterId: chapter.id,
@@ -140,6 +178,7 @@ export function selectChoice<NodeId extends string>(
     choiceNodeId: currentNode.id,
     selectedChoiceId: choice.id,
     reaction: choice.reaction,
+    reactionBeatIndex: 0,
     history: choiceHistory,
     outcome: 'fail',
     feedback: choice.feedback,
@@ -168,7 +207,7 @@ export function findCheckpointForNode<NodeId extends string>(
     const enqueueDestination = (nextNodeId: NodeId): void => {
       const destination = chapter.nodes[nextNodeId];
       const checkpointNodeId =
-        destination.stage.backgroundId !== node.stage.backgroundId
+        locationAt(destination.stage) !== locationAt(node.stage)
           ? nextNodeId
           : current.checkpointNodeId;
       pending.push({ nodeId: nextNodeId, checkpointNodeId });
@@ -228,7 +267,12 @@ export function getPresentedStage<NodeId extends string>(
   state: StoryState,
   chapter: StoryChapter<NodeId> = chapter1 as unknown as StoryChapter<NodeId>,
 ): StageDirection {
-  if (state.phase === 'choice_result') return state.reaction.stage;
+  if (state.phase === 'choice_result') {
+    const beats = getChoiceReactionBeats(state.reaction);
+    return beats[state.reactionBeatIndex]?.stage
+      ?? beats[beats.length - 1]?.stage
+      ?? state.reaction.stage;
+  }
 
   const currentNode = getCurrentNode(state, chapter);
   if (currentNode.kind !== 'choice') return currentNode.stage;
@@ -305,7 +349,14 @@ export function applyStoryAction<NodeId extends string>(
     case 'ADVANCE':
       if (
         (action.expectedNodeId !== undefined && action.expectedNodeId !== state.currentNodeId) ||
-        (action.expectedPhase !== undefined && action.expectedPhase !== state.phase)
+        (action.expectedPhase !== undefined && action.expectedPhase !== state.phase) ||
+        (
+          action.expectedReactionBeatIndex !== undefined
+          && (
+            state.phase !== 'choice_result'
+            || state.reactionBeatIndex !== action.expectedReactionBeatIndex
+          )
+        )
       ) {
         return state;
       }

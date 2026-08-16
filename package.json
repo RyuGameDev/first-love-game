@@ -11,6 +11,7 @@
     "web": "expo start --web",
     "typecheck": "tsc --noEmit",
     "validate:story": "tsx scripts/validate-story.ts",
+    "test:story-flow": "tsx scripts/test-chapter1-flow.ts",
     "test:save-restart": "tsx scripts/test-save-restart.ts",
     "audit:uniforms": "python scripts/audit-uniform-assets.py"
   },

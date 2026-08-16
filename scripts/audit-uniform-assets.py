@@ -9,12 +9,31 @@ ROOT = Path(__file__).resolve().parents[1]
 CHARACTER_ROOT = ROOT / "assets" / "generated" / "characters"
 NAVY_BACKUP_ROOT = ROOT / "tmp" / "uniform-navy-backup-20260814"
 
-EXPECTED_TOTAL = 32
+EXPECTED_ORIGINAL_TOTAL = 32
 HOME_ASSETS = {
     Path("home/lala_full.png"),
     Path("home/wahyu_full.png"),
 }
-GAMEPLAY_TOTAL = EXPECTED_TOTAL - len(HOME_ASSETS)
+ORIGINAL_GAMEPLAY_TOTAL = EXPECTED_ORIGINAL_TOTAL - len(HOME_ASSETS)
+
+# These variants were authored after the recoverable navy snapshot was made, so
+# they deliberately have no byte-for-byte backup counterpart. Keep the list
+# explicit: it prevents an unregistered PNG from silently entering the runtime
+# folder and gives every new sprite a character-specific canvas contract.
+NEW_GAMEPLAY_ASSETS = {
+    Path("wahyu/warm_01.png"): (1024, 1536),
+    Path("rehan/sleepy_01.png"): (1024, 1536),
+    Path("febri/cheerful_01.png"): (1122, 1402),
+    Path("febri/teasing_01.png"): (1122, 1402),
+    Path("febri/surprised_01.png"): (1122, 1402),
+    Path("lala/annoyed_01.png"): (1122, 1402),
+    Path("lala/warm_01.png"): (1122, 1402),
+    Path("sera/friendly_01.png"): (1023, 1537),
+    Path("sera/teasing_01.png"): (1023, 1537),
+}
+NEW_GAMEPLAY_TOTAL = len(NEW_GAMEPLAY_ASSETS)
+GAMEPLAY_TOTAL = ORIGINAL_GAMEPLAY_TOTAL + NEW_GAMEPLAY_TOTAL
+EXPECTED_TOTAL = EXPECTED_ORIGINAL_TOTAL + NEW_GAMEPLAY_TOTAL
 
 # Gameplay sprites were recolored below the torso with a deterministic mask.
 # Keeping the top 44% byte-identical protects faces, hair, shirts, and ties.
@@ -28,6 +47,17 @@ MIN_CHANGED_BOTTOM_FRACTION = 0.90
 MIN_GRAY_MEAN = 70.0
 MAX_GRAY_MEAN = 170.0
 MAX_GRAY_CHANNEL_SPREAD = 20.0
+
+# Backup-free generated variants are checked in the lower 42% of their canvas.
+# A substantial neutral-gray region must be present and saturated navy must stay
+# a small minority. This is intentionally broader than a fixed color swatch so
+# antialiasing, folds, highlights, and scene-neutral shading remain valid.
+NEW_LOWER_START_FRACTION = 0.58
+MIN_NEW_GRAY_PIXEL_FRACTION = 0.30
+MAX_NEW_NAVY_PIXEL_FRACTION = 0.08
+NEW_GRAY_MIN_LEVEL = 45.0
+NEW_GRAY_MAX_LEVEL = 190.0
+NEW_GRAY_MAX_CHANNEL_SPREAD = 30
 
 
 def relative_pngs(root: Path) -> dict[Path, Path]:
@@ -153,6 +183,71 @@ def validate_gameplay_recolor(
         )
 
 
+def validate_new_gameplay_variant(
+    relative: Path,
+    runtime: Image.Image,
+    expected_size: tuple[int, int],
+    failures: list[str],
+) -> None:
+    """Validate a new gray-uniform sprite that predates no navy backup."""
+
+    label = CHARACTER_ROOT.joinpath(relative).relative_to(ROOT)
+    if runtime.size != expected_size:
+        failures.append(
+            f"{label} must keep the {relative.parts[0]} canvas {expected_size}, "
+            f"found {runtime.size}"
+        )
+
+    lower_top = max(1, int(runtime.height * NEW_LOWER_START_FRACTION))
+    lower = runtime.crop((0, lower_top, runtime.width, runtime.height))
+
+    opaque_pixels = 0
+    gray_pixels: list[tuple[int, int, int]] = []
+    navy_pixels = 0
+    for red, green, blue, alpha in lower.getdata():
+        if alpha < 128:
+            continue
+        opaque_pixels += 1
+        mean_level = (red + green + blue) / 3
+        channel_spread = max(red, green, blue) - min(red, green, blue)
+        if (
+            NEW_GRAY_MIN_LEVEL <= mean_level <= NEW_GRAY_MAX_LEVEL
+            and channel_spread <= NEW_GRAY_MAX_CHANNEL_SPREAD
+        ):
+            gray_pixels.append((red, green, blue))
+        if blue > red + 25 and blue > green + 12 and blue < 190:
+            navy_pixels += 1
+
+    if opaque_pixels == 0:
+        failures.append(f"{label} has no opaque lower-body pixels to audit")
+        return
+
+    gray_fraction = len(gray_pixels) / opaque_pixels
+    if gray_fraction < MIN_NEW_GRAY_PIXEL_FRACTION:
+        failures.append(
+            f"{label} has only {gray_fraction:.1%} neutral-gray pixels in its "
+            f"lower-body crop; expected at least {MIN_NEW_GRAY_PIXEL_FRACTION:.0%}"
+        )
+
+    navy_fraction = navy_pixels / opaque_pixels
+    if navy_fraction > MAX_NEW_NAVY_PIXEL_FRACTION:
+        failures.append(
+            f"{label} still has {navy_fraction:.1%} navy-like lower-body pixels; "
+            f"expected at most {MAX_NEW_NAVY_PIXEL_FRACTION:.0%}"
+        )
+
+    if gray_pixels:
+        mean_rgb = tuple(
+            sum(pixel[channel] for pixel in gray_pixels) / len(gray_pixels)
+            for channel in range(3)
+        )
+        if max(mean_rgb) - min(mean_rgb) > MAX_GRAY_CHANNEL_SPREAD:
+            failures.append(
+                f"{label} lower-garment gray is too chromatic: mean RGB "
+                f"{tuple(round(value, 1) for value in mean_rgb)}"
+            )
+
+
 def main() -> None:
     runtime_files = relative_pngs(CHARACTER_ROOT)
     backup_files = relative_pngs(NAVY_BACKUP_ROOT)
@@ -162,16 +257,17 @@ def main() -> None:
         failures.append(
             f"Expected {EXPECTED_TOTAL} runtime character PNGs, found {len(runtime_files)}"
         )
-    if len(backup_files) != EXPECTED_TOTAL:
+    if len(backup_files) != EXPECTED_ORIGINAL_TOTAL:
         failures.append(
-            f"Expected {EXPECTED_TOTAL} navy backup PNGs, found {len(backup_files)}"
+            f"Expected {EXPECTED_ORIGINAL_TOTAL} navy backup PNGs, found {len(backup_files)}"
         )
 
     runtime_set = set(runtime_files)
     backup_set = set(backup_files)
-    if runtime_set != backup_set:
-        missing = sorted(str(path) for path in backup_set - runtime_set)
-        unexpected = sorted(str(path) for path in runtime_set - backup_set)
+    expected_runtime_set = backup_set | set(NEW_GAMEPLAY_ASSETS)
+    if runtime_set != expected_runtime_set:
+        missing = sorted(str(path) for path in expected_runtime_set - runtime_set)
+        unexpected = sorted(str(path) for path in runtime_set - expected_runtime_set)
         if missing:
             failures.append(f"Missing runtime files: {', '.join(missing)}")
         if unexpected:
@@ -180,11 +276,20 @@ def main() -> None:
     if not HOME_ASSETS.issubset(runtime_set):
         failures.append("The two required Home key-art assets are not both present")
 
-    gameplay_checked = 0
+    original_gameplay_checked = 0
+    new_gameplay_checked = 0
     for relative, path in runtime_files.items():
         image = validate_runtime_image(path, failures)
-        if relative not in HOME_ASSETS:
-            gameplay_checked += 1
+        if relative in NEW_GAMEPLAY_ASSETS:
+            new_gameplay_checked += 1
+            validate_new_gameplay_variant(
+                relative,
+                image,
+                NEW_GAMEPLAY_ASSETS[relative],
+                failures,
+            )
+        elif relative not in HOME_ASSETS:
+            original_gameplay_checked += 1
             validate_gameplay_recolor(
                 relative,
                 image,
@@ -192,9 +297,15 @@ def main() -> None:
                 failures,
             )
 
-    if gameplay_checked != GAMEPLAY_TOTAL:
+    if original_gameplay_checked != ORIGINAL_GAMEPLAY_TOTAL:
         failures.append(
-            f"Expected {GAMEPLAY_TOTAL} gameplay sprites, checked {gameplay_checked}"
+            f"Expected {ORIGINAL_GAMEPLAY_TOTAL} original gameplay sprites, "
+            f"checked {original_gameplay_checked}"
+        )
+    if new_gameplay_checked != NEW_GAMEPLAY_TOTAL:
+        failures.append(
+            f"Expected {NEW_GAMEPLAY_TOTAL} new gameplay variants, "
+            f"checked {new_gameplay_checked}"
         )
 
     if failures:
@@ -202,8 +313,10 @@ def main() -> None:
 
     print(
         f"Uniform assets valid: {len(runtime_files)}/{EXPECTED_TOTAL} RGBA files; "
-        f"{gameplay_checked}/{GAMEPLAY_TOTAL} gameplay sprites preserve alpha/upper pixels "
-        "and use a meaningful neutral-gray lower-garment recolor."
+        f"{original_gameplay_checked}/{ORIGINAL_GAMEPLAY_TOTAL} original gameplay "
+        "sprites preserve alpha/upper pixels, and "
+        f"{new_gameplay_checked}/{NEW_GAMEPLAY_TOTAL} new variants preserve their "
+        "canvas/transparency and contain a neutral-gray lower garment."
     )
 
 
